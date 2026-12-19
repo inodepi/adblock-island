@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.11.0 · Cozy wave RPG** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
+**v0.11.1 · Controllers & Christmas** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
 
 A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -12,11 +12,20 @@ index.html   ← the entire game (markup + CSS + renderer + audio + logic)
 
 ## Status: beta
 
-**v0.11.0 is a beta.** The island plays end to end — nine redesigned classes, two companions, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s cosmetics counter on the south-shore dock, kindness notes, local same-keyboard co-op and an optional global scoreboard.
+**v0.11.1 is a beta.** The island plays end to end — nine redesigned classes, two companions, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+
+> **v0.11.1 — Controllers & Christmas.** Adds standard Gamepad API support (main hero + local co-op P2), rumble, controller hints, and a seasonal Christmas event with snow, lights, festive ads, sleigh-bell audio, two event medals and two unlockable event looks. See the [patch notes](CHANGELOG.md#v0111--controllers--christmas-2026-12-20).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.11.1 — Controllers & Christmas
+
+- **Controllers:** standard Gamepad API support — left stick/D-pad move, right stick aim, A attack/confirm, X/Y skills, B/RB dash, LB interact, View Finds, Start pause/menu; title carousel and modal confirm/back; hints, Help/Settings status and optional rumble. A second pad drives Player 2 in local co-op. Controller cannot type the island name.
+- **Christmas event:** Auto Dec 1 – Jan 6 (or On/Off): snow, snow-dusted tiles, decorated trees and gifts near the beach and plaza, string lights across plaza/bench/Mira's stall, Mira in a Santa hat, mini Santa hats on ads, holiday pop-ups/chat, and a soft sleigh-bell layer over the lo-fi music.
+- **Event rewards:** medal **Winter Warmth** (clear wave 3 during the event) unlocks the **Santa Hat** look; **Cozy Christmas** (clear wave 10) unlocks **Reindeer Antlers**. Both auto-equip on first unlock and remain in your wardrobe; Mira lists event looks while the event is on.
+- **Tests:** new `controller.mjs` and `christmas.mjs` suites; eight suites total. No wave or economy changes.
 
 ## What's new in v0.11.0 — Cozy wave RPG
 
@@ -85,6 +94,34 @@ There is no timer. Run progress resets each visit; medals, finds, cosmetics, not
 | Chat | `C` | chat tool |
 | Help / pause / mute | `H` / `Esc` / `M` | tool buttons |
 
+### Controller support
+
+Plug in a standard-mapping gamepad (Xbox, PlayStation or generic) and press any button to wake it. The hint bar switches to controller labels once a pad is used; Settings shows the connected pad name and Help lists the mapping.
+
+| Input | In game | In menus |
+| --- | --- | --- |
+| Left stick / D-pad | Move | Title: ←/→ switches class; panels accept shortcuts |
+| Right stick | Aim (falls back to facing) | — |
+| A / Cross | Attack (hold) | Primary action: start, Continue, Next wave, Resume, Back |
+| B / Circle | Dash | Back / close |
+| X / Square | Skill 1 | Opens Upgrades from the wave card |
+| Y / Triangle | Skill 2 | — |
+| LB / L1 | Interact (bench, Mira) | — |
+| RB / R1 | Dash (alt) | — |
+| View / Share | Open Finds | — |
+| Start / Menu | Pause | Close menu |
+
+In local same-keyboard co-op a **second controller** moves Player 2 (who keeps auto-attack). Rumble follows the *Tiny vibrations* setting when `vibrationActuator` is available. Controller input cannot type the island name — type with a keyboard or use the saved/default name.
+
+### Christmas event
+
+Active **Dec 1 – Jan 6** local time by default; change it in **Settings → Seasonal event (Auto / On / Off)**. When on:
+
+- **World & title:** falling snow, snow-capped hill, decorated trees near the beach and plaza, gift boxes, string lights across the plaza/bench/Mira's stall, snow-dusted tiles, Mira in a Santa hat, and tiny Santa hats on ads.
+- **Holiday flavour:** seasonal pop-up headlines, companion chatter, Mira greetings and a soft sleigh-bell layer over the lo-fi soundtrack.
+- **Event medals & looks:** **Winter Warmth** — clear wave 3 during the event → **Santa Hat** cosmetic. **Cozy Christmas** — clear wave 10 during the event → **Reindeer Antlers** cosmetic. Both auto-equip on first unlock and stay in your wardrobe; Mira lists the event looks while the event is on, and owned ones remain equippable afterward.
+- **No mechanics changes:** same waves, enemies, bosses and drops. Snowfall is capped and honours particles/reduced motion. The event follows the device clock.
+
 ## Classes
 
 | Class | Role | Kit | Signature |
@@ -138,7 +175,7 @@ Plus class reach-wave-5 medals, Algorithm Unplugged, Better Together (local co-o
 | Flower Crown | Rare | drop-only cosmetic |
 | Tiny Kettle | Rare | drop-only cosmetic |
 
-Rarity weights are Common 6 / Uncommon 3 / Rare 1 among available finds; drop cosmetics leave the pool once unlocked. If nothing else is eligible, waves fall back to Jar of Joy. Mira's counter sells the 8 Joy looks (Sun Hat 40, Cozy Scarf 60, Leaf Crown 80, Cat Ears 120, Little Halo 160, Signal Antenna 220, Driftwood Crown 300, plus Natural free) and equips any owned look, including Finds drops once owned.
+Rarity weights are Common 6 / Uncommon 3 / Rare 1 among available finds; drop cosmetics leave the pool once unlocked. If nothing else is eligible, waves fall back to Jar of Joy. Mira's counter sells the 8 Joy looks (Sun Hat 40, Cozy Scarf 60, Leaf Crown 80, Cat Ears 120, Little Halo 160, Signal Antenna 220, Driftwood Crown 300, plus Natural free) and equips any owned look, including Finds drops and event looks once owned.
 
 ## Global scoreboard
 
@@ -182,7 +219,7 @@ adblock-island/
 ├── api/                # removed in v0.11.0
 ├── tests/              # Playwright suites + static test server
 │   ├── serve.cjs
-│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / scoreboard.mjs
+│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / controller.mjs / christmas.mjs / scoreboard.mjs
 │   └── run.sh
 ├── screenshots/        # older captures from before the 0.11 welcome redesign
 ├── CHANGELOG.md
@@ -199,7 +236,7 @@ npx playwright install chromium
 bash run.sh
 ```
 
-Six suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
+Eight suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
 
 ## Performance notes
 
@@ -223,6 +260,7 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 | Version | Date | Headline |
 | --- | --- | --- |
+| [0.11.1](CHANGELOG.md#v0111--controllers--christmas-2026-12-20) | 2026-12-20 | Controller support (main + local co-op P2), Christmas event (Dec 1–Jan 6) with snow, lights, event medals and looks |
 | [0.11.0](CHANGELOG.md#v0110--cozy-wave-rpg-2026-12-20) | 2026-12-20 | Welcome redesign, class redesign + renames, pure wave ladder, victory banner, Finds, Mira’s shop, Supabase scoreboard, online/Vercel removed |
 | [0.10.0](CHANGELOG.md#v0100--blob-room-fallback-2026-11-09) | 2026-11-09 | Blob-backed room service fallback (now removed) |
 | [0.9.1](CHANGELOG.md#v091--room-setup-diagnostics-2026-11-09) | 2026-11-09 | Room setup diagnostics, retry button |

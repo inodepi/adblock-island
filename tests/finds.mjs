@@ -5,6 +5,7 @@ const errors = [];
 // legacy save migration: old save with items but no finds map
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 await ctx.addInitScript(() => {
+  localStorage.setItem('adblock-island.settings.v0', JSON.stringify({ christmas: 'off' }));
   if (!localStorage.getItem('adblock-island.save.v0')) {
     localStorage.setItem('adblock-island.save.v0', JSON.stringify({
       name: 'Oldbie', cls: 'reader', cosmetics: ['none', 'scarf'], equipped: 'scarf',
