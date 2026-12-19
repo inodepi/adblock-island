@@ -2,19 +2,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# install once if the browser tooling is missing
 if [ ! -d node_modules/@playwright ]; then
   npm install --no-audit --no-fund
 fi
 
-node fake-redis.cjs &
+node serve.cjs &
 SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null || true' EXIT
 sleep 1
 
-node smoke.mjs
-node co-op.mjs
-node wall.mjs
-node handover.mjs
+for t in smoke finds victory waves classes scoreboard; do
+  if [ -f "$t.mjs" ]; then node "$t.mjs"; fi
+done
 
 echo "all tests passed"

@@ -1,8 +1,6 @@
 # AdBlock Island tests
 
-Fast Playwright smoke tests for the single-file game and the online room service. They run against a local server that serves `index.html` and executes `api/signaling.js` with an in-memory Redis imitation — no Upstash account, no Vercel deploy.
-
-## Run
+Fast Playwright checks for the single-file game. `serve.cjs` serves `index.html` on `http://127.0.0.1:8123`; no API, no Redis, no accounts.
 
 ```bash
 cd tests
@@ -11,19 +9,13 @@ npx playwright install chromium
 bash run.sh
 ```
 
-`run.sh` starts the test server on `http://127.0.0.1:8123`, waits, then runs:
-
 | Script | What it proves |
 | --- | --- |
-| `smoke.mjs` | v0.8.0 boots, the online button shares the wash-ashore style, retired Mania/Halloween UI is gone, solo starts, and the offline build makes **zero** API calls |
-| `co-op.mjs` | create/join a room, host start, guest receives the island, guest movement reaches the host, server-side chat filtering turns links into `[link]` and masks blocked words |
-| `wall.mjs` | a guest pins a note to the host's shared bench wall, the guest sees the next wave banner, and the TURN relay panel opens |
-| `handover.mjs` | three browsers: the host leaves, the successor adopts the island, and the third guest stays connected under the promoted host |
+| `smoke.mjs` | v0.11.0 boots, cozy wave RPG title, no online button, carousel switches class, solo starts, zero network requests |
+| `waves.mjs` | pure ladder: Wave 1..40 threat strictly increases, damage pressure uncapped-ish, retired tiers gone |
+| `victory.mjs` | clearing wave 1 shows the full victory banner with 4 stats, Continue opens the normal clear card, bestWave saves |
+| `finds.mjs` | legacy save items migrate, Finds book shows 10 entries/locked states/equip, Mira's counter sells & equips looks, upgrade shop no longer holds cosmetics |
+| `classes.mjs` | all 9 renamed classes start and fire both skills without errors, Showrunner Hype and Glitch Gremlin Backdoor run, Mira wanders, hails and opens her counter on F |
+| `scoreboard.mjs` | posting defaults off, no requests on boot, board renders mocked top rows and highlights own row, enabling posts current best, later best auto-submits with expected RPC payload |
 
-Each script fails with a non-zero exit code and a clear message on the first broken invariant.
-
-## Notes
-
-- The fake Redis supports only the commands the room service uses; it is not a general Redis.
-- Set `PORT` / `FAKE_REDIS_PORT` if 8123 or 8199 are taken, and `BASE` to point the scripts at another origin.
-- Tests are deliberately outside the deploy path: the repository root has no `package.json`, so Vercel still serves it as a static site plus one function.
+`PORT` overrides 8123; `BASE` points scripts at another origin. The scoreboard test intercepts Supabase RPCs, so it never touches production.

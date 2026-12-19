@@ -1,14 +1,17 @@
 {
   "name": "adblock-island-tests",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.11.0",
   "type": "module",
-  "description": "Playwright smoke tests for AdBlock Island. Run `npm install` here once, then `node fake-redis.cjs` in one terminal and the test scripts in another.",
+  "description": "Playwright checks for AdBlock Island. Run `npm install` here once, then `bash run.sh`.",
   "scripts": {
-    "serve": "node fake-redis.cjs",
+    "serve": "node serve.cjs",
     "smoke": "node smoke.mjs",
-    "coop": "node co-op.mjs",
-    "handover": "node handover.mjs",
+    "waves": "node waves.mjs",
+    "victory": "node victory.mjs",
+    "finds": "node finds.mjs",
+    "classes": "node classes.mjs",
+    "scoreboard": "node scoreboard.mjs",
     "test": "bash run.sh"
   },
   "devDependencies": {

@@ -4,46 +4,112 @@ All notable changes to AdBlock Island. The game is a single `index.html`, and th
 
 Format: [Semantic Versioning](https://semver.org/). Dates are YYYY-MM-DD. Every release since the first build is listed below, newest first.
 
-> **Online-beta branch.** This branch restarts the version count at **0.1.0** for the networked era and keeps its own patch notes. The game is still one page and one file. Entries from **0.9.8** down are the main branch's history and are kept here for context.
+> **v0.11.0 branch note.** The game is one static `index.html` again. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
 
 ## Still pending
 
-This is a **beta**. The list below is deliberately not in the build yet. Some of it is a weekend of work; some of it needs a server, accounts and moderation, which a single static `index.html` on GitHub Pages cannot provide on its own — which is why the online build lives on this branch and deploys to Vercel. This section stays at the top of the patch notes until each line is either shipped or honestly dropped.
+This is a **beta**. The list below is deliberately not in the build yet. It stays at the top of the patch notes until each line is either shipped or honestly dropped.
 
 ### Achievements
 
-Campaign medals, class clears, co-op, the boss, spending, cleanup and the new Endless milestones ship today, with a gallery and unlock toasts in the pause screen. Still pending:
+Medals cover waves 1/3/5/7/9/10, each class, local co-op, the Algorithm boss, spending, cleanup and the wave 11/15/20/25/30 milestones, with a gallery and unlock toasts in the pause screen. Still pending:
 
 - Dated unlock history, locked silhouettes, progress bars, and a "new" dot until you have looked at it.
 - Achievements for ten kindness notes, a full run without being knocked out, and other non-wave milestones.
 - Account-wide achievements. Today they live in `localStorage` and vanish when site data is cleared.
 
-### Cool items
+### Finds & items
 
-Waves currently hand out seven small things — Spare Broom, Wool Blanket, Spare Lens, Worn Sandals, Cool Cloth, Jar of Joy and Kettle Break — and most are quietly a free upgrade rank. Still pending:
+Waves now hand out 10 island finds with rarity, counts, first-found wave/date and three drop-only cosmetics you can equip. Still pending:
 
-- A real inventory: slots, stacking, descriptions, and a "found on wave N" line.
-- Cosmetic drops that change how your hero looks — hats, brooms, trails, emotes — plus an equip screen. The class-picker cosmetics are the only cosmetic today.
-- Rarity tiers, set bonuses, and a reason to keep an item once its upgrade is maxed.
-- Items that change a run: one-use lures, placeable turrets, a kettle you can set down for the locals.
+- Usable finds that change a run: one-use lures, placeable turrets, a kettle you can set down for the locals.
+- Set bonuses and a reason to keep extra copies once every upgrade is maxed.
 - Trading and gifting between players. That needs accounts and a server first.
 
-### What online co-op still needs
+### Online multiplayer (parked)
 
-The other players are still bots, and co-op is two people on one keyboard. To become the online RPG the branch is aiming for, the game still needs:
+All online co-op code, the room desk and the Vercel deployment were removed in v0.11.0. If it returns, it still needs:
 
-- **Online multiplayer.** Authoritative servers, rooms or shards, lag compensation and state sync. GitHub Pages is static hosting, so this needs a backend — or a peer-to-peer/WebRTC experiment with all of its NAT headaches. The concrete next step is the **4-player room-code plan** in [v0.7.0](#planned-4-player-online-rooms): Vercel static + signaling, free Redis, host-authoritative WebRTC, no accounts or anti-cheat yet.
-- **Accounts and cross-device saves.** Sign-in, cloud saves and conflict handling. Today progress belongs to one browser's `localStorage`.
-- **Moderated chat.** Server-side filtering, reporting, mute/block, rate limits, and a human process behind it. An unmoderated chat is not something to ship.
-- **Parties, friends and guilds.** Invites, presence, shared objectives, and a reason to log in together.
-- **Quests, raids and world events.** Content beyond the wave ladder, with rewards that respect everyone's time.
-- **A player economy.** Trading, currency sinks, and anti-dupe rules. Joy is single-player and is not an economy yet.
-- **Anti-cheat and fair play.** Server authority, validation and rate limits. Anything that lives only on the client is a suggestion.
-- **Live ops.** Seasons, events, balance patches, and consent-based telemetry so balance changes are informed.
-- **Accessibility and localisation.** Remapping, a screen-reader pass, reduced-motion parity, and translated copy.
-- **A content pipeline.** The island is one hand-written file; more classes, enemies and stories need tooling that does not exist yet.
+- **Online play & servers.** Host-authoritative sync, lag handling, room codes and a backend that is not slow.
+- **Accounts and cross-device saves.** Sign-in, cloud saves and conflict handling. Progress belongs to one browser's `localStorage`.
+- **Moderated chat.** Server-side filtering, reporting, mute/block, rate limits, and a human process behind it.
+- **Parties, quests, trading, anti-cheat and live ops.** See v0.10.0 and earlier entries for the full wish list.
 
-Until then, the honest description is: a single-player and local co-op cozy micro-RPG with bots, in beta.
+### Global scoreboard limits
+
+The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves are reported by the browser and can be forged; server rules only keep entries validated, one per browser, and max-only.
+
+Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
+
+---
+
+## v0.11.0 — Cozy wave RPG (2026-12-20)
+
+The island becomes a cozy wave RPG in one self-contained page again. A living welcome scene, redesigned and renamed classes, a pure wave ladder with a victory banner after every wave, an island Finds collection, Mira's cosmetics counter, and an optional global scoreboard on Supabase.
+
+### Welcome redesign & branding
+
+- **One living title scene.** A hand-drawn Canvas panorama — breathing sun, drifting clouds, island hill, palms, bench, kettle steam and tumbling ad cards — replaces the static CSS sky. Animation stops when the run starts and honours reduced motion.
+- **Class carousel.** The 3×3 class grid became one featured card with a wide portrait, role, description, stat bars and skills; arrows, dots, swipe and ←/→ keys switch classes.
+- **One loud action.** The name field and `wash ashore as <Class> →` live in a start card with the caption under it. Scoreboard, How to play, Fullscreen and the local co-op switch are quiet utility chips; patch notes moved to the footer strip.
+- **Renamed label.** The game calls itself a **cozy wave RPG** in the title, meta tags, help and docs. The title card's build tag matches this entry.
+
+### Class redesign — visual + gameplay
+
+Every class was renamed (ids stay for old saves), redressed in the chibi Canvas style with new looks, and given a clearer role:
+
+- **Firewall** (ex-AdBlocker) — shield & bubble tank. Bubble Wrap pops into a knockback burst; Block List now also shields nearby friends.
+- **Verifier** (ex-Fact-Checker) — marked-target finisher. Deals +25% to marked ads; Citation darts, Peer Review and Source Check chains keep their healing.
+- **Plaintext** (ex-Reader-Mode) — line-beam sniper. Keeps piercing beams and speed; a Plain Text Cannon kill refunds 4s of dash cooldown.
+- **Tinkerer** (ex-Engineer) — turrets & overclock. Up to two turrets; Overclock supercharges their fire rate and adds 2s to their life.
+- **Patcher** (ex-Medic) — healer. Regeneration plus a Triage aura that ticks healing onto nearby friends.
+- **Glitch Gremlin** (ex-Hacker) — sabotage chains. Backdoor makes marked ads burst with damage and a brief stun when killed; Lag Switch stuns and marks nearby ads.
+- **Showrunner** (ex-Streamer) — hype AoE. Damaging ads fills a Hype meter; at 100% the next skill is empowered (+50% size and damage).
+- **Lorekeeper** (ex-Archivist) — marks & shields. Every third hit widens the cleanse and extends marks; Public Record now shields the party and lightly heals instead of big healing.
+- **Arbiter** (ex-Moderator) — crowd control. Deals +20% to stunned ads and stuns last 0.3s longer.
+- Companions mirror the updated four companion kits; class medals, help copy and carousel cards use the new names.
+- Drop-only cosmetics were added to the hand-drawn renderer: Shell Necklace, Flower Crown and Tiny Kettle.
+
+### Pure wave ladder & victory banner
+
+- **No more difficulty tiers or modes.** Super Easy / Easy / Normal / Hard / Super Hard / Endless wording is gone from the HUD, banners, cards, bot chat, help and medals. Everything is simply **Wave 1, Wave 2…**; the HUD dot still shifts colour with depth.
+- **No special waves.** Checkpoints, checkpoint Joy, their panel/shortcuts and the wave-10 victory block/confetti were removed. Every clear uses the same flow.
+- **One smooth curve.** Waves 1–10 keep their tuned recipes. From wave 11 enemy HP grows +0.14/wave, base damage +0.06/wave, damage pressure +0.05/wave from wave 7 with **no cap**, crew grows to 20 by wave 17 and speed to +18% by wave 19 — every wave is strictly harder than the one before.
+- **Clear bonus rises** from `10 + 4n` to `10 + 7n` to replace the removed checkpoint Joy smoothly.
+- **Uniform death rule.** Dying during any wave fight restarts the current wave with your Joy and upgrades kept; during a boss fight you wake at the bench.
+- **Medals repointed.** Wave 11/15/20/25/30 milestones still grant Beyond the Ladder, Tea Break, Deep Static, Kettle On and Ad Infinitum. Online medals were removed.
+- **Victory banner after every wave.** A full-screen **VICTORY · Wave N cleared!** panel shows ads cleared, wave time, Joy earned, XP earned and the reward, with a victory chime and confetti (skipped with reduced motion). **Continue** (or Enter/Space) opens the normal clear/upgrade card — one extra tap per wave.
+
+### Island Finds collection book
+
+- **10-entry catalog:** the seven wave items plus Shell Necklace, Flower Crown and Tiny Kettle, each with a rarity, one-line description and icon/portrait.
+- **Rarity-weighted drops:** Common 6 / Uncommon 3 / Rare 1, chosen only from finds still available; drop cosmetics leave the pool once unlocked. When nothing eligible remains, waves fall back to Jar of Joy.
+- **Finds panel** from the pause menu (with `Finds X/10` progress): locked entries show a silhouette and “Not found yet”; owned entries show description, count ×N, first-found wave/date, and Equip/Unequip for drop cosmetics. Saved in `save.finds`; older saves migrate their existing item counts cleanly.
+- **Cosmetics moved to Mira.** The Upgrade shop now holds run upgrades only.
+
+### Mira, the wandering dock NPC & shopkeeper
+
+- Mira is a real NPC with her own waypoint routine along the south-shore dock and pier: walks between the stall, sand and pier edge, pauses to tidy up, and turns to face you when you approach.
+- She waves and greets with speech bubbles when you come close, hails you from across the dock, says goodbye when you leave, reacts to purchases and comments on wave clears nearby. She never fights and ads cannot hurt her.
+- **F = talk to Mira**: her counter sells the 8 Joy-priced looks, equips any owned look (including drop-only Finds looks once unlocked), and shows a context-aware greeting and the Update/Shop flow. A new shopkeeper apron/sun-hat look and name tag distinguish her from the party.
+
+### Online multiplayer & Vercel removed
+
+- All online co-op code and UI are gone: title button, lobby, `?room=` invite boot, WebRTC/signaling, guest shop/skills/chat/wall sync, spectators, host handover, rejoin, relay settings, TURN storage and the online achievements.
+- Deleted `api/signaling.js`, `api/blob-rooms.js`, root `package.json`/`package-lock.json`, the fake-Redis harness and the co-op/wall/handover suites. README deployment notes are GitHub Pages only.
+- Local **play with a friend** same-keyboard co-op stays.
+
+### Global scoreboard (Supabase)
+
+- **RPC-only schema.** New `public.scores` table (one row per browser UUID) with RLS enabled and no direct anon access. `submit_score` validates name length/characters/blocked words, one of the 9 class ids and wave range 1–99999, then upserts only if the new wave is at least the stored wave; `get_scoreboard` returns the top 25 with rank, name, class, wave, achieved date and a short client tag. Both run `security definer` with execute granted to anon.
+- **Off by default.** Settings → **Global scoreboard** posts the current best when enabled and auto-updates on each new best cleared wave. Nothing is sent while off, and no request is made until you open the board or turn it on.
+- **Board panel** from the title and pause menus: top 25, your row highlighted, posting-status hint, enable-and-post shortcut, loading/empty/error states and Refresh. Privacy copy in Settings and Help explains exactly what leaves the browser.
+- **Honest limit.** Waves are client-reported, so a modified browser can forge a score; the board is friendly, not anti-cheat.
+
+### Tests & docs
+
+- **New test harness:** `tests/serve.cjs` static server; suites for `smoke`, `waves`, `victory`, `finds`, `classes` and mocked `scoreboard` in `tests/run.sh`, plus updated `tests/README.md`.
+- Online suites and fake Redis were removed. Vercel and online sections were removed from the README; the full old notes remain in the entries below for context.
 
 ---
 
