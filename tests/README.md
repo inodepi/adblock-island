@@ -18,7 +18,7 @@ bash run.sh
 | `classes.mjs` | all 9 renamed classes start and fire both skills without errors, Showrunner Hype and Glitch Gremlin Backdoor run, Mira wanders, hails and opens her counter on F |
 | `controller.mjs` | mocked gamepad: title carousel, A start, stick movement + right-stick aim, attacks/skills/dash, hints, Start/B/View/LB, second pad drives local P2, A confirms victory |
 | `christmas.mjs` | Dec 1–Jan 6 window, Off/On setting, event visuals + Mira event looks, wave 3/10 unlock Winter Warmth + Santa Hat / Cozy Christmas + Reindeer Antlers only while on |
-| `assets.mjs` | v0.11.2 CC0 asset URLs return 200, tile/prop images load, new map landmarks are walkable + reachable from spawn, pond is water, solid props block, corruption stays on land, FX fire, music/ambience elements exist and SFX play |
+| `assets.mjs` | CC0 asset URLs (including the main-menu painting) return 200, the painting is applied to the title screen, tile/prop images load, new map landmarks are walkable + reachable from spawn, pond is water, solid props block, corruption stays on land, FX fire, music/ambience elements exist and SFX play |
 | `scoreboard.mjs` | posting defaults off, no requests on boot, board renders mocked top rows and highlights own row, enabling posts current best, later best auto-submits with expected RPC payload |
 
 `PORT` overrides 8123; `BASE` points scripts at another origin. The scoreboard test intercepts Supabase RPCs, so it never touches production.

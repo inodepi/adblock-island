@@ -10,14 +10,15 @@ page.on('response', (r) => { if (r.url().includes('/assets/') && r.status() >= 4
 await page.goto(BASE + '/', { waitUntil: 'load' });
 await page.waitForTimeout(400);
 const ver = await page.evaluate(() => VERSION);
-if (ver !== '0.11.2') throw new Error('version not 0.11.2: ' + ver);
+if (ver !== '0.11.3') throw new Error('version not 0.11.3: ' + ver);
 // verify key asset URLs are reachable
 const checks = await page.evaluate(async () => {
   const paths = [
     'assets/cc0/tiles/towerDefense_tile130.png', 'assets/cc0/tiles/towerDefense_tile226.png',
     'assets/cc0/fx/slash_02.png', 'assets/cc0/fx/magic_01.png', 'assets/cc0/fx/smoke_01.png',
     'assets/cc0/audio/ui/click_001.ogg', 'assets/cc0/audio/sfx80/spell_01.ogg', 'assets/cc0/audio/rpg/cloth1.ogg',
-    'assets/cc0/audio/music/island_loop.ogg', 'assets/cc0/audio/music/waves.ogg'
+    'assets/cc0/audio/music/island_loop.ogg', 'assets/cc0/audio/music/waves.ogg',
+    'assets/cc0/title/beach_menu.jpg'
   ];
   const out = [];
   for (const p of paths) {
@@ -62,7 +63,9 @@ const info = await page.evaluate(() => {
   const cc0Props = world.decor.filter((d) => d.kind === 'cc0').length;
   const loadedImgs = Object.values(cc0ImgCache).filter((im) => cc0Ready(im)).length;
   const requestedImgs = Object.keys(cc0ImgCache).length;
+  const titleBg = getComputedStyle(document.querySelector('#titleScreen'), '::after').backgroundImage;
   return {
+    titleBg: titleBg.includes('beach_menu.jpg'),
     types: { spawn: at(SPAWN.x, SPAWN.y), bench: at(BENCH.x, BENCH.y), plaza: at(PLAZA.x, PLAZA.y), dock: at(DOCK.x, DOCK.y), mira: at(SHOPKEEPER.x, SHOPKEEPER.y), lookout: at(LOOKOUT.x, LOOKOUT.y), pond: at(2260, 1300) },
     can, reach, badCorrupt, blocker, blocked, cc0Props,
     uniqueTiles: new Set(world.tileImg).size,
@@ -74,6 +77,7 @@ const info = await page.evaluate(() => {
     blockers: world.blockers.length
   };
 });
+if (!info.titleBg) throw new Error('painted main-menu backdrop is not applied');
 if (info.types.pond !== 0) throw new Error('pond is not water');
 if (info.types.spawn === 0 || info.types.dock === 0 || info.types.mira === 0 || info.types.bench === 0 || info.types.plaza === 0 || info.types.lookout === 0) throw new Error('landmark on water: ' + JSON.stringify(info.types));
 for (const k of ['spawn', 'bench', 'plaza', 'dock', 'mira', 'lookout']) {

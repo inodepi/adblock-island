@@ -1,26 +1,32 @@
 # AdBlock Island
 
-**v0.11.2 · Summer village, scenery & sound** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
+**v0.11.3 · Painted main-menu beach** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
 
 A cozy wave RPG, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
-The game is one `index.html` plus a small `assets/cc0/` folder (about 3.7 MB) of public-domain scenery, particle FX and recorded audio — no build step, no CDN, no fonts, no accounts, no trackers. Characters, UI, the ocean and combat effects are hand-drawn in Canvas 2D; audio falls back to synthesized Web Audio if files fail. The only optional network feature is the global scoreboard on Supabase (off by default).
+The game is one `index.html` plus a small `assets/cc0/` folder (about 3.9 MB) of public-domain scenery, a painted menu backdrop, particle FX and recorded audio — no build step, no CDN, no fonts, no accounts, no trackers. Characters, UI, the ocean and combat effects are hand-drawn in Canvas 2D; audio falls back to synthesized Web Audio if files fail. The only optional network feature is the global scoreboard on Supabase (off by default).
 
 ```
 index.html          ← the entire game logic, markup, CSS, Canvas renderer, audio engine
-assets/cc0/         ← CC0 runtime assets: terrain tiles, props, particle FX, OGG audio
+assets/cc0/         ← CC0 runtime assets: terrain tiles, props, particle FX, menu painting, OGG audio
 CREDITS.md          ← CC0 creators and licence sources
 ```
 
 ## Status: beta
 
-**v0.11.2 is a beta.** The island plays end to end — nine redesigned classes, two companions, a new summer-village island map with CC0 scenery and recorded audio/FX, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+**v0.11.3 is a beta.** The island plays end to end — nine redesigned classes, two companions, a new summer-village island map with CC0 scenery, a painted main-menu beach, recorded audio/FX, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.11.2 — Summer village, scenery & sound.** Rebuilds the island map with CC0 top-down terrain/props, adds particle-FX sprites, recorded island music, ocean ambience and SFX, and ships a small `assets/cc0/` folder alongside the still hand-drawn characters, title and mechanics. See the [patch notes](CHANGELOG.md#v0112--summer-village-scenery--sound-2026-12-20).
+> **v0.11.3 — Painted main-menu beach.** Replaces the hand-drawn title scene with a warm CC0 beach painting behind the title, class carousel and start card, while keeping all v0.11.2 map, scenery, FX, audio, characters and mechanics. See the [patch notes](CHANGELOG.md#v0113--painted-main-menu-beach-2026-12-20).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.11.3 — Painted main-menu beach
+
+- **Painted main menu:** the title screen uses *Beach background* by quantumelle (CC0) — palm, sea and sand — as a full-screen backdrop instead of the hand-drawn Canvas scene, and it stays fixed while scrolling on phones.
+- **Overlay-only title canvas:** the title canvas now only adds gentle sun glints (and Christmas snow in December), with a still frame under reduced motion.
+- **Credits:** `assets/cc0/title/beach_menu.jpg` + licence note; quantumelle credited in `CREDITS.md`. `assets.mjs` checks the backdrop loads and is applied.
 
 ## What's new in v0.11.2 — Summer village, scenery & sound
 
@@ -253,7 +259,7 @@ Nine suites run against a local static server with no backend: `smoke` (boot, br
 
 ## Performance notes
 
-The renderer targets 60 fps on phones and a calm 30–60 fps on desktop. It is a single canvas with a y-sorted scene, a cached minimap and throttled floating text. The welcome scene runs its own lightweight canvas loop only while the title is visible, capped at 2× DPR and frozen with reduced motion. Settings can turn off particles, screen shake, scanlines and damage numbers.
+The renderer targets 60 fps on phones and a calm 30–60 fps on desktop. It is a single canvas with a y-sorted scene, a cached minimap and throttled floating text. Behind the painted menu backdrop, the title canvas runs a lightweight glint/snow overlay only while the title is visible, capped at 2× DPR and frozen with reduced motion. Settings can turn off particles, screen shake, scanlines and damage numbers.
 
 ## Backstory
 
@@ -273,6 +279,7 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 | Version | Date | Headline |
 | --- | --- | --- |
+| [0.11.3](CHANGELOG.md#v0113--painted-main-menu-beach-2026-12-20) | 2026-12-20 | Painted CC0 beach backdrop for the main menu; overlay-only title canvas; credits + test updated |
 | [0.11.2](CHANGELOG.md#v0112--summer-village-scenery--sound-2026-12-20) | 2026-12-20 | New summer-village island map, CC0 scenery/props, particle FX sprites, recorded CC0 music/ambience/SFX, `assets/` folder + credits |
 | [0.11.1](CHANGELOG.md#v0111--controllers--christmas-2026-12-20) | 2026-12-20 | Controller support (main + local co-op P2), Christmas event (Dec 1–Jan 6) with snow, lights, event medals and looks |
 | [0.11.0](CHANGELOG.md#v0110--cozy-wave-rpg-2026-12-20) | 2026-12-20 | Welcome redesign, class redesign + renames, pure wave ladder, victory banner, Finds, Mira’s shop, Supabase scoreboard, online/Vercel removed |
@@ -289,9 +296,9 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 ## Disclaimer
 
-AdBlock Island is **my own original work** — written, drawn, composed and play-tested by me, [@inodepi](https://github.com/inodepi), as a solo project. Every part of it is hand-written: the Canvas 2D renderer, the character art (drawn procedurally in code), the Web Audio synth engine, the UI, and the writing; scenery tiles, particle textures and recorded audio come from CC0 public-domain packs credited in `CREDITS.md`.
+AdBlock Island is **my own original work** — written, drawn, composed and play-tested by me, [@inodepi](https://github.com/inodepi), as a solo project. Every part of it is hand-written: the Canvas 2D renderer, the character art (drawn procedurally in code), the Web Audio synth engine, the UI, and the writing; scenery tiles, particle textures, the main-menu painting and recorded audio come from CC0 public-domain packs credited in `CREDITS.md`.
 
-- **Assets.** Original code, prose, UI and Canvas character art are hand-written. Scenery tiles/props, particle textures and recorded audio are public-domain CC0 assets by Kenney.nl, rubberduck, Brandon Morris and Jasinski (OpenGameArt), stored as runtime PNG/OGG files in `assets/cc0/` and credited in [CREDITS.md](CREDITS.md). No paid or attribution-required assets, no CDNs, no tracking scripts.
+- **Assets.** Original code, prose, UI and Canvas character art are hand-written. Scenery tiles/props, particle textures, the main-menu painting and recorded audio are public-domain CC0 assets by Kenney.nl, rubberduck, Brandon Morris, Jasinski and quantumelle (OpenGameArt), stored as runtime PNG/JPG/OGG files in `assets/cc0/` and credited in [CREDITS.md](CREDITS.md). No paid or attribution-required assets, no CDNs, no tracking scripts.
 - **No affiliation.** It is a work of parody and a small non-commercial joke about ad fatigue. Not affiliated with, endorsed by, or connected to any ad blocker, browser, advertiser, or platform. All ads, brands and characters are fictional.
 - **No tracking.** Notes, medals, settings, cosmetics and lifetime bests stay in `localStorage`. The optional global scoreboard sends only a random browser UUID, your chosen island name, class and best cleared wave to the game's Supabase project — and only when you open the board or turn posting on.
 - **Licence.** The source is public so it can be read and learned from; please don't republish it as your own. If you want to reuse a piece of it, ask first.
