@@ -99,7 +99,8 @@ await page.evaluate(() => { player.x = MIRA.x + 10; player.y = MIRA.y + 10; });
 await page.waitForTimeout(200);
 await tap(4);
 await page.waitForTimeout(300);
-if ((await page.evaluate(() => game.modalType)) !== 'dock') throw new Error('LB did not interact with Mira');
+const miraState = await page.evaluate(() => ({ modal: game.modalType, state: game.state, dist: Math.hypot(player.x - MIRA.x, player.y - MIRA.y), near: nearDock(), dead: player.dead, hp: player.hp, x: player.x, y: player.y, mx: MIRA.x, my: MIRA.y }));
+if (miraState.modal !== 'dock') throw new Error('LB did not interact with Mira: ' + JSON.stringify(miraState));
 await tap(1);
 await page.waitForTimeout(300);
 // second controller drives player 2

@@ -11,7 +11,7 @@ SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null || true' EXIT
 sleep 1
 
-for t in smoke finds victory waves classes controller christmas scoreboard; do
+for t in smoke finds victory waves classes controller christmas assets scoreboard; do
   if [ -f "$t.mjs" ]; then node "$t.mjs"; fi
 done
 
