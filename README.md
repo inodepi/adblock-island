@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.11.3 · Painted main-menu beach** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
+**v0.11.4 · Victory fanfare** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
 
 A cozy wave RPG, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -14,13 +14,19 @@ CREDITS.md          ← CC0 creators and licence sources
 
 ## Status: beta
 
-**v0.11.3 is a beta.** The island plays end to end — nine redesigned classes, two companions, a new summer-village island map with CC0 scenery, a painted main-menu beach, recorded audio/FX, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+**v0.11.4 is a beta.** The island plays end to end — nine redesigned classes, two companions, a new summer-village island map with CC0 scenery, a painted main-menu beach, recorded audio/FX and a full victory fanfare, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.11.3 — Painted main-menu beach.** Replaces the hand-drawn title scene with a warm CC0 beach painting behind the title, class carousel and start card, while keeping all v0.11.2 map, scenery, FX, audio, characters and mechanics. See the [patch notes](CHANGELOG.md#v0113--painted-main-menu-beach-2026-12-20).
+> **v0.11.4 — Victory fanfare.** Gives the full-screen wave victory banner its own celebratory synth fanfare, restores the built-in fanfare for boss/island victories instead of the fire-spell sample, and keeps everything from v0.11.3. See the [patch notes](CHANGELOG.md#v0114--victory-fanfare-2026-12-20).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.11.4 — Victory fanfare
+
+- **Wave victory sound:** opening the **Wave N cleared!** banner plays a ~2.4-second rising C-major synth fanfare ending on a held chord with a soft sparkle, replacing the generic modal click.
+- **Boss & island victories:** `victory` uses the built-in Web Audio fanfare instead of the `spell_fire_02.ogg` sample; volume/mute controls still apply.
+- **Tests:** `victory.mjs` checks the victory cue fires and uses the synth fanfare.
 
 ## What's new in v0.11.3 — Painted main-menu beach
 
@@ -255,7 +261,7 @@ npx playwright install chromium
 bash run.sh
 ```
 
-Nine suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `assets` (CC0 files return 200, tiles/props load, new map landmarks reachable and blocked by solid props, FX and recorded audio work) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
+Nine suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `assets` (CC0 files return 200, tiles/props load, new map landmarks reachable and blocked by solid props, FX and recorded audio work) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
 
 ## Performance notes
 
@@ -279,6 +285,7 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 | Version | Date | Headline |
 | --- | --- | --- |
+| [0.11.4](CHANGELOG.md#v0114--victory-fanfare-2026-12-20) | 2026-12-20 | Celebratory synth fanfare for the wave victory banner; built-in victory cue restored for boss/island victories |
 | [0.11.3](CHANGELOG.md#v0113--painted-main-menu-beach-2026-12-20) | 2026-12-20 | Painted CC0 beach backdrop for the main menu; overlay-only title canvas; credits + test updated |
 | [0.11.2](CHANGELOG.md#v0112--summer-village-scenery--sound-2026-12-20) | 2026-12-20 | New summer-village island map, CC0 scenery/props, particle FX sprites, recorded CC0 music/ambience/SFX, `assets/` folder + credits |
 | [0.11.1](CHANGELOG.md#v0111--controllers--christmas-2026-12-20) | 2026-12-20 | Controller support (main + local co-op P2), Christmas event (Dec 1–Jan 6) with snow, lights, event medals and looks |

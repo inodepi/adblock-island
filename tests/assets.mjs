@@ -10,7 +10,7 @@ page.on('response', (r) => { if (r.url().includes('/assets/') && r.status() >= 4
 await page.goto(BASE + '/', { waitUntil: 'load' });
 await page.waitForTimeout(400);
 const ver = await page.evaluate(() => VERSION);
-if (ver !== '0.11.3') throw new Error('version not 0.11.3: ' + ver);
+if (ver !== '0.11.4') throw new Error('version not 0.11.4: ' + ver);
 // verify key asset URLs are reachable
 const checks = await page.evaluate(async () => {
   const paths = [

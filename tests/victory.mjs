@@ -10,12 +10,20 @@ await page.fill('#nameInput', 'Victory');
 await page.click('#startBtn');
 await page.waitForTimeout(900);
 // clear current wave by marking its ads dead
-await page.evaluate(() => { for (const m of monsters.slice()) if (m.wave === game.wave) m.dead = true; });
+await page.evaluate(() => {
+  window.__sfxLog = [];
+  const orig = audio.sfx.bind(audio);
+  audio.sfx = (name) => { window.__sfxLog.push(name); return orig(name); };
+  for (const m of monsters.slice()) if (m.wave === game.wave) m.dead = true;
+});
 await page.waitForSelector('.wv-title', { timeout: 5000 });
 const title = (await page.textContent('.wv-title')).trim();
 if (title !== 'Wave 1 cleared!') throw new Error('bad victory title: ' + title);
 const stats = await page.locator('.wv-stat').count();
 if (stats !== 4) throw new Error('expected 4 victory stats, got ' + stats);
+const sfxLog = await page.evaluate(() => window.__sfxLog);
+if (!sfxLog.includes('victory')) throw new Error('victory fanfare did not play: ' + JSON.stringify(sfxLog));
+if (await page.evaluate(() => 'victory' in SAMPLE_SFX)) throw new Error('victory should use the synth fanfare, not a sample');
 const cont = await page.textContent('[data-panel-action="victorycontinue"]');
 if (!/continue/i.test(cont)) throw new Error('missing Continue button');
 await page.click('[data-panel-action="victorycontinue"]');

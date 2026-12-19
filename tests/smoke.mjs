@@ -19,7 +19,7 @@ const boot = await page.evaluate(() => ({
   scoreboardBtn: !!document.getElementById('scoreboardBtn'),
   startLabel: document.getElementById('startBtn')?.textContent || ''
 }));
-if (boot.version !== '0.11.3') throw new Error('version mismatch: ' + boot.version);
+if (boot.version !== '0.11.4') throw new Error('version mismatch: ' + boot.version);
 if (!/cozy wave RPG/i.test(boot.kicker)) throw new Error('not branded cozy wave RPG: ' + boot.kicker);
 if (boot.onlineBtn) throw new Error('retired online button still present');
 if (boot.pills) throw new Error('retired holiday/mania UI still present');
