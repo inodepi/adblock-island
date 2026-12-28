@@ -41,6 +41,19 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.11.6 — Timed ads (2026-12-29)
+
+Three new timed ad events join the Pop-Up Imp. A shared scheduler keeps them readable: one event at a time, about 15–21 seconds apart during wave fights, with wave 1 left calm. Flash Sale unlocks in wave 2, Cookie Consent in wave 3 and Autoplay Billboard in wave 4. Timers pause in menus and clear when a wave ends or you are knocked out.
+
+### New timed ads
+- **Flash Sale crate (5.5s):** a ticking crate appears 150–250px from you. Hit it with any attack or skill (or press `F` / `LB` when close) to close the sale: +5 Joy, a small cleanse pulse and 18 base damage to nearby ads. If the timer expires, **CHECKOUT!** deals 9 damage, tracks you for 2.5s and leaves a static pulse.
+- **Autoplay Billboard (6s):** a billboard starts playing with a glowing **SKIP** ring beside it. Hit the billboard or stand in the ring for 0.65s to skip: +6 Joy and a 1s stun on nearby ads. On timeout, **AD COMPLETE** deals 10 damage and tracks you for 3s.
+- **Cookie Consent bar (6s):** a bottom/top strip with **Reject all**, **Accept all** and a timer. Click/tap Reject or press `F` / `LB` (rejecting takes priority over bench and Mira while the bar is open) for +3 Joy. Clicking **Accept all** is a trap: 10 damage and tracked 4s. Timeout forces consent: 8 damage and tracked 3s.
+- **Hit detection & controls:** world events are aim-assisted and hit by melee, beams, skills and projectiles; they work with keyboard, touch and controller. All art is Canvas/DOM drawn with existing sound effects.
+- **Docs & tests:** Help panel explains the new ads; new `tests/ad-timers.mjs` covers wave gating, one-at-a-time scheduling, every success/failure/trap path, interact rejection, projectile hits and cleanup. Nine test suites total.
+
+---
+
 ## v0.11.5 — Back to the hand-drawn island (2026-12-29)
 
 A rollback of the v0.11.2–v0.11.4 visual and audio experiment. The map, title scene, audio engine and packaging return to the v0.11.1 hand-drawn single-file build, keeping only the v0.11.4 victory fanfare.

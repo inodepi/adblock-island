@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.11.5 · Back to the hand-drawn island** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
+**v0.11.6 · Timed ads** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
 
 A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -12,13 +12,22 @@ index.html   ← the entire game (markup + CSS + renderer + audio + logic)
 
 ## Status: beta
 
-**v0.11.5 is a beta.** The island plays end to end in one hand-drawn HTML file — nine redesigned classes, two companions, an old-map welcome scene, synth audio, the wave victory fanfare, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+**v0.11.6 is a beta.** The island plays end to end in one hand-drawn HTML file — nine redesigned classes, two companions, an old-map welcome scene, synth audio, the wave victory fanfare, three new timed ad events (Flash Sale crate, Autoplay Billboard, Cookie Consent bar), a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.11.5 — Back to the hand-drawn island.** Rolls the map, title scene and audio back to the v0.11.1 single-file Canvas/Web Audio build, removes the CC0 `assets/` folder and `CREDITS.md`, and keeps the v0.11.4 victory fanfare. See the [patch notes](CHANGELOG.md#v0115--back-to-the-hand-drawn-island-2026-12-29).
+> **v0.11.6 — Timed ads.** Adds three timed mechanics beyond pop-up windows: a Flash Sale crate to smash, an Autoplay Billboard with a stand-in Skip ring, and a Cookie Consent bar to reject. Each punishes you if the timer expires. See the [patch notes](CHANGELOG.md#v0116--timed-ads-2026-12-29).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.11.6 — Timed ads
+
+- **Shared scheduler:** after calm wave 1, one timed ad event appears at a time during fights every ~15–21s. Flash Sale unlocks at wave 2, Cookie Consent at wave 3 and Autoplay Billboard at wave 4. Timers pause in menus and clear on wave end or knockout.
+- **Flash Sale crate (5.5s):** hit it with any attack/skill (or `F`/`LB` when close). **SOLD OUT:** +5 Joy, a small cleanse pulse and 18 base damage to nearby ads. Timeout: **CHECKOUT!** — 9 damage, tracked 2.5s and a static pulse.
+- **Autoplay Billboard (6s):** hit the screen or stand in the glowing **SKIP** ring for 0.65s. **SKIPPED:** +6 Joy and a 1s stun on nearby ads. Timeout: **AD COMPLETE** — 10 damage and tracked 3s.
+- **Cookie Consent bar (6s):** click/tap **Reject all** or press `F`/`LB` (cookie bar takes priority over bench/Mira). Rejecting gives +3 Joy. Clicking **Accept all** is a trap: 10 damage and tracked 4s. Timeout: 8 damage and tracked 3s.
+- **Everything single-file:** events are Canvas/DOM drawn with existing art and audio; no new assets or dependencies.
+- **Tests:** new `ad-timers.mjs` covers wave gating, the scheduler, all success/failure/trap paths, interact rejection, projectile hits and cleanup; 9 suites total.
 
 ## What's new in v0.11.5 — Back to the hand-drawn island
 
@@ -226,7 +235,7 @@ adblock-island/
 ├── api/                # removed in v0.11.0
 ├── tests/              # Playwright suites + static test server
 │   ├── serve.cjs
-│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / controller.mjs / christmas.mjs / scoreboard.mjs
+│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / controller.mjs / christmas.mjs / ad-timers.mjs / scoreboard.mjs
 │   └── run.sh
 ├── screenshots/        # older captures from before the 0.11 welcome redesign
 ├── CHANGELOG.md
@@ -243,7 +252,7 @@ npx playwright install chromium
 bash run.sh
 ```
 
-Eight suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
+Nine suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event), `ad-timers` (timed ad scheduler, Flash Sale crate, Cookie Consent bar, Autoplay Billboard Skip ring, rewards/timeouts/traps/cleanup) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
 
 ## Performance notes
 

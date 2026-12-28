@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.5). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.6). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -1388,6 +1388,40 @@ body.scanlines::after{
 .seg-control button:last-child{border-right:0}
 .seg-control button.on{background:var(--mint);color:var(--ink)}
 .seg-control button:hover{background:#fff6d8}
+
+/* ============================ timed ad events ============================ */
+.cookie-bar{
+  position:fixed;left:50%;bottom:max(168px,calc(env(safe-area-inset-bottom) + 168px));
+  transform:translateX(-50%);z-index:60;width:min(580px,calc(100vw - 20px));
+  display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;
+  padding:9px 11px 12px;pointer-events:auto;
+  border:2.5px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,#fff9ea,#f4e4c6);
+  box-shadow:4px 5px 0 rgba(60,52,83,.22),0 10px 24px rgba(60,52,83,.16);
+  font-family:var(--ui);
+}
+.cookie-bar.hidden{display:none}
+.cookie-main{display:flex;flex-direction:column;min-width:0;flex:1 1 180px}
+.cookie-tag{font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#b34264}
+.cookie-text{font-size:11px;font-weight:700;color:var(--ink);line-height:1.3}
+.cookie-timer{font-size:13px;font-weight:900;background:var(--ink);color:var(--paper);border-radius:8px;padding:3px 7px;min-width:34px;text-align:center}
+.cookie-actions{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.cookie-btn{font-family:var(--ui);font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border:2px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;box-shadow:2px 2px 0 rgba(60,52,83,.2);touch-action:manipulation}
+.cookie-btn:active{transform:translateY(2px);box-shadow:none}
+.cookie-btn.reject{background:linear-gradient(180deg,#dcfbee,#a9e8c9)}
+.cookie-btn.accept{background:linear-gradient(180deg,#fffdf6,#f7e6c9)}
+.cookie-btn kbd{font-family:var(--ui);font-size:8px;border:1.5px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 3px;background:#fff;margin-left:4px}
+.cookie-progress{position:absolute;left:10px;right:10px;bottom:5px;height:4px;border-radius:99px;background:rgba(60,52,83,.15);overflow:hidden}
+.cookie-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--rose),var(--corruptHot));border-radius:99px}
+@media (max-width:560px){
+  .cookie-bar{bottom:auto;top:max(108px,23vh);width:calc(100vw - 14px);padding:7px 9px 11px;gap:6px}
+  .cookie-main{flex:1 1 100%}
+  .cookie-text{font-size:10px}
+  .cookie-timer{order:2}
+  .cookie-actions{order:3;margin-left:0;flex:1;justify-content:flex-end}
+  .cookie-btn{padding:7px 8px;font-size:9.5px}
+}
+body.touch .cookie-bar{bottom:auto;top:max(152px,calc(env(safe-area-inset-top) + 152px))}
 </style>
 </head>
 <body>
@@ -1494,6 +1528,18 @@ body.scanlines::after{
 </div>
 
 <div class="popup-layer" id="popupLayer" aria-live="polite"></div>
+<div class="cookie-bar hidden" id="cookieBar" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-main">
+    <span class="cookie-tag">cookie consent</span>
+    <span class="cookie-text">We value your data (and your HP).</span>
+  </div>
+  <span class="cookie-timer" id="cookieTime">6s</span>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn reject" id="cookieReject">Reject all <kbd>F</kbd></button>
+    <button type="button" class="cookie-btn accept" id="cookieAccept">Accept all</button>
+  </div>
+  <div class="cookie-progress"><i id="cookieProgress"></i></div>
+</div>
 <div class="confetti-layer" id="confettiLayer"></div>
 
 <!-- ============================ title ============================ -->
@@ -1504,7 +1550,7 @@ body.scanlines::after{
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.5</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.6</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -1680,7 +1726,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.11.5';
+const VERSION = '0.11.6';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -2573,6 +2619,7 @@ const game = {
   waveUpgradesBought: 0, waveVictoryPending: false, waveVictoryT: 0,
   waveElapsed: 0, waveJoyEarned: 0, waveXpEarned: 0, waveClearedCount: 0,
   waveRestartPending: false,
+  adEventT: 0, adEventIdx: 0,
   turrets: []
 };
 const cam = { x: SPAWN.x, y: SPAWN.y, zoom: 1, shake: 0, shakeX: 0, shakeY: 0, targetZoom: 1 };
@@ -2911,6 +2958,11 @@ function initUI() {
   ui.joystickZone = $('#joystickZone');
   ui.joystickKnob = $('#joystickKnob');
   ui.popupLayer = $('#popupLayer');
+  ui.cookieBar = $('#cookieBar');
+  ui.cookieTime = $('#cookieTime');
+  ui.cookieProgress = $('#cookieProgress');
+  ui.cookieReject = $('#cookieReject');
+  ui.cookieAccept = $('#cookieAccept');
   ui.confettiLayer = $('#confettiLayer');
 
   coopEnabled = !!save.coop;
@@ -3228,6 +3280,16 @@ function bindUI() {
   ui.modalLayer.addEventListener('click', (e) => { if (e.target === ui.modalLayer) closePanel(); });
   ui.interactPrompt.addEventListener('click', interactBench);
   ui.touchInteract.addEventListener('click', interactBench);
+  if (ui.cookieReject) {
+    const reject = (e) => { e.stopPropagation(); e.preventDefault(); rejectCookieBar(); };
+    ui.cookieReject.addEventListener('pointerdown', reject);
+    ui.cookieReject.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); });
+  }
+  if (ui.cookieAccept) {
+    const accept = (e) => { e.stopPropagation(); e.preventDefault(); acceptCookieBar(); };
+    ui.cookieAccept.addEventListener('pointerdown', accept);
+    ui.cookieAccept.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (input.padActive) { input.padActive = false; refreshHintBar(); }
@@ -4001,12 +4063,12 @@ function buildHelpPanel() {
         <h4>Controls</h4>
         <p><kbd>WASD</kbd>/<kbd>arrows</kbd> move · <kbd>J</kbd> or click attack (hold to keep bonking)<br>
         <kbd>Q</kbd> skill one · <kbd>E</kbd> skill two · <kbd>Space</kbd> dash<br>
-        <kbd>F</kbd> sit at the bench or talk to Mira · <kbd>U</kbd> upgrades<br>
+        <kbd>F</kbd> sit at the bench, talk to Mira or reject cookies · <kbd>U</kbd> upgrades<br>
         <kbd>N</kbd> wave choice · <kbd>Enter</kbd> next wave · <kbd>C</kbd> chat · <kbd>H</kbd> help · <kbd>Esc</kbd> pause</p>
       </div>
       <div class="help-block">
         <h4>Ads, explained</h4>
-        <p><b>Pop-Up Imps</b> spawn little [X] windows — click the ✕, never <b>CLICK HERE</b>. The CTA is a trap that takes a random cut of your health. <b>Unskippable Behemoths</b> are invulnerable while the ad plays, then weak during SKIP. <b>Clickbait Mimics</b> look like free joy. They are not free joy. <b>Banner Bats</b> throw flyers.</p>
+        <p><b>Pop-Up Imps</b> spawn little [X] windows — click the ✕, never <b>CLICK HERE</b>. The CTA is a trap that takes a random cut of your health. <b>Unskippable Behemoths</b> are invulnerable while the ad plays, then weak during SKIP. <b>Clickbait Mimics</b> look like free joy. They are not free joy. <b>Banner Bats</b> throw flyers. From wave 2, timed ads appear: smash a <b>Flash Sale</b> crate, hit an <b>Autoplay Billboard</b> or stand in its SKIP ring, and reject the <b>Cookie Consent</b> bar with its button or <b>F</b>/<b>LB</b>. Let the timer reach zero and you take damage and get tracked.</p>
       </div>
       <div class="help-block">
         <h4>Be kind, rest often</h4>
@@ -4697,8 +4759,18 @@ function updateMira(dt) {
   if (world.canWalk(nx, ny, 14)) { MIRA.x = nx; MIRA.y = ny; MIRA.moving = true; }
   else { MIRA.waitT = 0.6; MIRA.wp = clamp(MIRA.wp + MIRA.dir, 0, MIRA_ROUTE.length - 1); MIRA.moving = false; }
 }
+function interactAdEvent() {
+  if (game.state !== 'playing' || player.dead) return false;
+  for (const e of adEvents.slice()) {
+    if (e.closed || e.kind !== 'sale') continue;
+    if (dist(player.x, player.y, e.x, e.y) <= 74) { closeAdEvent(e, 'interact'); return true; }
+  }
+  return false;
+}
 function interactBench() {
   if (game.state !== 'playing') return;
+  if (rejectCookieBar()) return;
+  if (interactAdEvent()) return;
   if (nearDock()) { MIRA.talked = true; MIRA.waveT = 0.7; openPanel('dock'); return; }
   if (dist(player.x, player.y, BENCH.x, BENCH.y) > BENCH.radius + 30) {
     toast('The cozy bench is up at the plaza — follow the path north.', '', '✦');
@@ -4869,19 +4941,26 @@ function nearestMonster(x, y, maxDist = 99999) {
   return best;
 }
 function monstersInCircle(x, y, radius) {
-  return monsters.filter((m) => !m.dead && m.spawnT <= 0 && dist(x, y, m.x, m.y) < radius + m.r);
+  const out = monsters.filter((m) => !m.dead && m.spawnT <= 0 && dist(x, y, m.x, m.y) < radius + m.r);
+  for (const m of adEventPseudos()) if (dist(x, y, m.x, m.y) < radius + m.r) out.push(m);
+  return out;
 }
 function monstersInArc(x, y, angle, radius, halfAngle) {
-  return monsters.filter((m) => {
+  const out = monsters.filter((m) => {
     if (m.dead || m.spawnT > 0) return false;
     const d = dist(x, y, m.x, m.y);
     if (d > radius + m.r) return false;
     return Math.abs(angDiff(angleTo(x, y, m.x, m.y), angle)) < halfAngle;
   });
+  for (const m of adEventPseudos()) {
+    const d = dist(x, y, m.x, m.y);
+    if (d <= radius + m.r && Math.abs(angDiff(angleTo(x, y, m.x, m.y), angle)) < halfAngle) out.push(m);
+  }
+  return out;
 }
 function monstersOnLine(x, y, angle, length, width) {
   const ca = Math.cos(angle), sa = Math.sin(angle);
-  return monsters.filter((m) => {
+  const out = monsters.filter((m) => {
     if (m.dead || m.spawnT > 0) return false;
     const dx = m.x - x, dy = m.y - y;
     const along = dx * ca + dy * sa;
@@ -4889,6 +4968,14 @@ function monstersOnLine(x, y, angle, length, width) {
     const perp = Math.abs(-dx * sa + dy * ca);
     return perp < width / 2 + m.r;
   });
+  for (const m of adEventPseudos()) {
+    const dx = m.x - x, dy = m.y - y;
+    const along = dx * ca + dy * sa;
+    if (along < -m.r || along > length + m.r) continue;
+    const perp = Math.abs(-dx * sa + dy * ca);
+    if (perp < width / 2 + m.r) out.push(m);
+  }
+  return out;
 }
 function playerDamage(base) {
   // the class power stat (0.92 checker, 1.0 blocker, 1.16 reader) is part of
@@ -5270,7 +5357,7 @@ function skillTwo() {
     audio.sfx('slam');
     buzz(24);
   } else if (c === 'checker') {
-    let pool = monsters.filter((m) => !m.dead && m.spawnT <= 0 && dist(player.x, player.y, m.x, m.y) < 380);
+    let pool = monstersInCircle(player.x, player.y, 380);
     pool.sort((a, b) => dist(player.x, player.y, a.x, a.y) - dist(player.x, player.y, b.x, b.y));
     pool = pool.slice(0, 3);
     let prevX = player.x, prevY = player.y;
@@ -5425,6 +5512,17 @@ function updateProjectiles(dt) {
     if (p.dead) continue;
     p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
     if (p.life <= 0) { p.dead = true; continue; }
+    if (p.kind === 'fact' || p.friendly) {
+      for (const e of adEvents.slice()) {
+        if (e.closed || e.kind === 'cookie') continue;
+        if (dist(p.x, p.y, e.x, e.y) < p.r + (e.r || 26)) {
+          closeAdEvent(e, 'hit');
+          if (p.pierce > 0) p.pierce--; else p.dead = true;
+          break;
+        }
+      }
+      if (p.dead) continue;
+    }
     if (p.kind === 'fact') {
       world.cleanse(p.x, p.y, 46, 0.035, 'player');
       if (settings.particles && chance(0.55)) addParticle(p.x, p.y, p.color, { vx: rand(20, -20), vy: rand(20, -20), life: 0.35, size: 2.5, gravity: 0, shape: 'circle' });
@@ -5475,6 +5573,14 @@ function updateProjectiles(dt) {
 
 /* ------------------------------ damage ----------------------------------- */
 function damageMonster(m, amount, opts = {}) {
+  if (m && m.isAdEvent) {
+    if (!m.dead) {
+      const e = adEvents.find((x) => x.id === m.eventId && !x.closed);
+      if (e) closeAdEvent(e, 'hit');
+      m.dead = true;
+    }
+    return;
+  }
   if (!m || m.dead || m.spawnT > 0) return;
   if (game.state !== 'playing' && game.state !== 'dying') return;
   if (m.invuln > 0 || (m.type === 'behemoth' && m.phase === 'playing') || (m.isBoss && m.adBreak > 0)) {
@@ -5573,6 +5679,7 @@ function knockOut() {
   player.sit = false;
   game.state = 'dying';
   clearPopups(true);
+  clearAdEvents();
   audio.sfx('death');
   audio.setIntense(false);
   screenShake(10, 0.5);
@@ -5594,6 +5701,7 @@ function knockOut() {
 function respawnPlayer() {
   const restartWave = game.waveRestartPending;
   game.waveRestartPending = false;
+  clearAdEvents();
   player.dead = false;
   player.hp = player.maxHp;
   player.x = BENCH.x - 40; player.y = BENCH.y + 70;
@@ -5791,6 +5899,312 @@ function updatePopups(dt) {
       if (p.timeEl.textContent !== s + 's') p.timeEl.textContent = s + 's';
     }
     if (p.life <= 0) closePopup(p, false);
+  }
+}
+
+/* ---------------------------- timed ad events -----------------------------
+   Three world/UI ads that tick down and punish you if ignored: a Flash Sale
+   crate, an Autoplay billboard with a Skip ring, and a Cookie Consent bar.
+   The shared scheduler shows one at a time during a wave fight. */
+const adEvents = [];
+let adEventSeq = 0;
+const AD_EVENT_DEFS = {
+  sale: { duration: 5.5, radius: 26 },
+  billboard: { duration: 6.0, radius: 32, skipRadius: 34, skipHold: 0.65 },
+  cookie: { duration: 6.0, radius: 0 }
+};
+function eligibleAdEventKinds(wave = game.wave || 1) {
+  const kinds = [];
+  if (wave >= 2) kinds.push('sale');
+  if (wave >= 3) kinds.push('cookie');
+  if (wave >= 4) kinds.push('billboard');
+  return kinds;
+}
+function adEventPseudos() {
+  const out = [];
+  for (const e of adEvents) if (!e.closed && e.pseudo) out.push(e.pseudo);
+  return out;
+}
+function findAdSpawnSpot(minD = 150, maxD = 250) {
+  for (let i = 0; i < 80; i++) {
+    const a = rand(TAU), d = rand(maxD, minD);
+    const x = player.x + Math.cos(a) * d, y = player.y + Math.sin(a) * d;
+    if (x < 40 || y < 40 || x > WORLD_W - 40 || y > WORLD_H - 40) continue;
+    if (!world.canWalk(x, y, 18)) continue;
+    if (dist(x, y, BENCH.x, BENCH.y) < 140 || dist(x, y, SHOPKEEPER.x, SHOPKEEPER.y) < 130 || dist(x, y, DOCK.x, DOCK.y) < 130) continue;
+    if (adEvents.some((e) => (e.kind === 'sale' || e.kind === 'billboard') && dist(x, y, e.x, e.y) < 140)) continue;
+    return { x, y };
+  }
+  return { x: clamp(player.x + 120, 40, WORLD_W - 40), y: clamp(player.y, 40, WORLD_H - 40) };
+}
+function findSkipSpot(x, y) {
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * TAU + 0.35;
+    const sx = x + Math.cos(a) * 74, sy = y + Math.sin(a) * 74;
+    if (sx < 24 || sy < 24 || sx > WORLD_W - 24 || sy > WORLD_H - 24) continue;
+    if (world.canWalk(sx, sy, 18)) return { x: sx, y: sy };
+  }
+  return { x: clamp(x + 50, 24, WORLD_W - 24), y: clamp(y, 24, WORLD_H - 24) };
+}
+function spawnAdEvent(kind) {
+  if (game.state !== 'playing' || adEvents.length) return null;
+  const def = AD_EVENT_DEFS[kind];
+  if (!def) return null;
+  const id = 'ae' + (++adEventSeq);
+  const e = { id, kind, life: def.duration, maxLife: def.duration, closed: false, r: def.radius || 0, x: 0, y: 0 };
+  if (kind === 'cookie') {
+    if (ui.cookieBar) {
+      ui.cookieBar.classList.remove('hidden');
+      if (ui.cookieTime) ui.cookieTime.textContent = Math.ceil(e.life) + 's';
+      if (ui.cookieProgress) ui.cookieProgress.style.width = '100%';
+    }
+  } else {
+    const p = findAdSpawnSpot();
+    e.x = p.x; e.y = p.y;
+    if (kind === 'billboard') {
+      const sp = findSkipSpot(e.x, e.y);
+      e.skipX = sp.x; e.skipY = sp.y; e.skipRadius = def.skipRadius; e.skipHold = def.skipHold; e.skipT = 0;
+    }
+    e.pseudo = {
+      id, eventId: id, isAdEvent: true,
+      type: kind === 'sale' ? 'adsale' : 'billboard',
+      x: e.x, y: e.y, r: def.radius, dead: false, hidden: false, spawnT: 0,
+      hp: 1, maxHp: 1, marked: 0, stun: 0, knockX: 0, knockY: 0,
+      isBoss: false, phase: 'idle', color: kind === 'sale' ? PAL.adYellow : PAL.adBlue,
+      name: kind === 'sale' ? 'Flash Sale' : 'Autoplay Ad'
+    };
+  }
+  adEvents.push(e);
+  audio.sfx('ui');
+  return e;
+}
+function removeAdEvent(e) {
+  if (!e || e.closed) return;
+  e.closed = true;
+  if (e.pseudo) e.pseudo.dead = true;
+  const i = adEvents.indexOf(e);
+  if (i >= 0) adEvents.splice(i, 1);
+  if (e.kind === 'cookie' && ui.cookieBar) ui.cookieBar.classList.add('hidden');
+}
+function clearAdEvents() {
+  for (const e of adEvents) {
+    e.closed = true;
+    if (e.pseudo) e.pseudo.dead = true;
+  }
+  adEvents.length = 0;
+  if (ui.cookieBar) ui.cookieBar.classList.add('hidden');
+}
+function corruptPulse(x, y, radius, amount) {
+  const c0 = Math.max(0, Math.floor((x - radius) / TILE)), c1 = Math.min(COLS - 1, Math.floor((x + radius) / TILE));
+  const r0 = Math.max(0, Math.floor((y - radius) / TILE)), r1 = Math.min(ROWS - 1, Math.floor((y + radius) / TILE));
+  let changed = false;
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+    const i = idx(c, r);
+    if (world.type[i] === T_WATER) continue;
+    const p = tileCenter(c, r);
+    const d = dist(x, y, p.x, p.y);
+    if (d > radius) continue;
+    world.corrupt[i] = Math.min(1, world.corrupt[i] + amount * (1 - d / radius * 0.5));
+    changed = true;
+  }
+  if (changed) world.clarityDirty = true;
+}
+function adEventPenalty(dmg, mark, label, x, y, toastMsg) {
+  if (game.state !== 'playing' || player.dead) return;
+  damagePlayer(dmg, x, y, { source: 'ad-event' });
+  if (!player.dead) {
+    player.marked = Math.max(player.marked, mark);
+    floatingText(player.x, player.y - 50, label, PAL.corruptHot, 15, 1.3, { weight: 900 });
+  }
+  if (toastMsg) toast(toastMsg, 'warn', '!');
+}
+function closeAdEvent(e, mode = 'hit') {
+  if (!e || e.closed) return;
+  const kind = e.kind, ex = e.x, ey = e.y;
+  removeAdEvent(e);
+  if (kind === 'sale') {
+    addJoy(5, true, ex, ey);
+    world.cleanse(ex, ey, 70, 0.18, 'player');
+    for (const m of monsters.slice()) {
+      if (!m.dead && !m.spawnT && dist(ex, ey, m.x, m.y) < 112 + m.r) damageMonster(m, playerDamage(18), { player: true, knock: 30 });
+    }
+    ringFx(ex, ey, 16, 118, PAL.sun, 0.5, 6);
+    burst(ex, ey, [PAL.sun, PAL.mint, '#fff'], 20, { speed: 140, life: 0.8, size: 3.4 });
+    floatingText(ex, ey - 36, 'SOLD OUT!', '#b34264', 13, 1.1, { weight: 900 });
+    audio.sfx('pop');
+    screenShake(2.5, 0.15);
+  } else if (kind === 'billboard') {
+    addJoy(6, true, ex, ey);
+    for (const m of monsters.slice()) {
+      if (!m.dead && !m.isBoss && dist(ex, ey, m.x, m.y) < 160 + m.r) m.stun = Math.max(m.stun || 0, 1.0);
+    }
+    ringFx(ex, ey, 20, 160, PAL.mint, 0.5, 7);
+    burst(ex, ey, [PAL.mint, PAL.sky, '#fff'], 20, { speed: 140, life: 0.8, size: 3.4 });
+    floatingText(ex, ey - 42, 'SKIPPED!', '#2f8f75', 13, 1.1, { weight: 900 });
+    audio.sfx('pop');
+    screenShake(2, 0.12);
+  }
+}
+function failAdEvent(e) {
+  if (!e || e.closed) return;
+  const kind = e.kind, ex = e.x || player.x, ey = e.y || player.y;
+  removeAdEvent(e);
+  if (kind === 'sale') {
+    audio.sfx('popbad'); screenShake(7, 0.3);
+    ringFx(ex, ey, 18, 132, PAL.corruptHot, 0.55, 8);
+    burst(ex, ey, [PAL.corruptHot, PAL.sun, '#fff'], 26, { speed: 180, life: 0.9, size: 4 });
+    corruptPulse(ex, ey, 110, 0.22);
+    adEventPenalty(9, 2.5, 'CHECKOUT!', ex, ey, 'The flash sale checked out without you.');
+  } else if (kind === 'billboard') {
+    audio.sfx('popbad'); screenShake(7, 0.3);
+    ringFx(ex, ey, 24, 170, PAL.corruptHot, 0.55, 9);
+    burst(ex, ey, [PAL.corruptHot, PAL.adBlue, '#fff'], 26, { speed: 170, life: 0.9, size: 4 });
+    adEventPenalty(10, 3, 'AD COMPLETE', ex, ey, 'The ad finished playing. Everyone got the message.');
+  } else if (kind === 'cookie') {
+    audio.sfx('popbad'); screenShake(6, 0.25);
+    adEventPenalty(8, 3, 'CONSENT EXPIRED', player.x, player.y, 'Consent expired. Cookies were accepted for you.');
+  }
+}
+function rejectCookieBar() {
+  if (game.state !== 'playing' || player.dead) return false;
+  const e = adEvents.find((x) => x.kind === 'cookie' && !x.closed);
+  if (!e) return false;
+  removeAdEvent(e);
+  addJoy(3, true, player.x, player.y - 20);
+  audio.sfx('pop');
+  floatingText(player.x, player.y - 44, 'NO COOKIES', '#2f8f75', 13, 1.0, { weight: 900 });
+  ringFx(player.x, player.y, 14, 56, PAL.mint, 0.35, 3);
+  return true;
+}
+function acceptCookieBar() {
+  if (game.state !== 'playing' || player.dead) return false;
+  const e = adEvents.find((x) => x.kind === 'cookie' && !x.closed);
+  if (!e) return false;
+  removeAdEvent(e);
+  player.invuln = 0;
+  damagePlayer(10, player.x, player.y, { source: 'cookie-accept' });
+  if (!player.dead) player.marked = Math.max(player.marked, 4);
+  audio.sfx('popbad');
+  screenShake(6, 0.25);
+  floatingText(player.x, player.y - 48, 'TRACKED!', PAL.corruptHot, 14, 1.2, { weight: 900 });
+  toast('You clicked "Accept all". Cookies are tracking you now.', 'warn', '!');
+  return true;
+}
+function updateCookieBarUI(e) {
+  if (!ui.cookieBar) return;
+  const s = Math.max(0, Math.ceil(e.life));
+  if (ui.cookieTime && ui.cookieTime.textContent !== s + 's') ui.cookieTime.textContent = s + 's';
+  if (ui.cookieProgress) ui.cookieProgress.style.width = (clamp(e.life / e.maxLife, 0, 1) * 100).toFixed(1) + '%';
+}
+function updateAdEvents(dt) {
+  for (const e of adEvents.slice()) {
+    if (e.closed) continue;
+    e.life -= dt;
+    if (e.kind === 'billboard') {
+      const onSkip = !player.dead && dist(player.x, player.y, e.skipX, e.skipY) <= e.skipRadius + 4;
+      if (onSkip) {
+        e.skipT = Math.min(e.skipHold, (e.skipT || 0) + dt);
+        if (e.skipT >= e.skipHold) { closeAdEvent(e, 'skip'); continue; }
+      } else {
+        e.skipT = Math.max(0, (e.skipT || 0) - dt * 2.5);
+      }
+    }
+    if (e.kind === 'cookie') updateCookieBarUI(e);
+    if (e.life <= 0) failAdEvent(e);
+  }
+  if (game.waveState !== 'fight') return;
+  const kinds = eligibleAdEventKinds(game.wave || 1);
+  if (!kinds.length) return;
+  game.adEventT = (game.adEventT || 0) - dt;
+  if (game.adEventT > 0 || adEvents.length) return;
+  const kind = kinds[(game.adEventIdx || 0) % kinds.length];
+  game.adEventIdx = ((game.adEventIdx || 0) + 1) % kinds.length;
+  spawnAdEvent(kind);
+  game.adEventT = rand(15, 21);
+}
+function drawAdEvents() {
+  const g = ctx;
+  const now = game.worldTime || 0;
+  for (const e of adEvents) {
+    if (e.closed || e.kind === 'cookie') continue;
+    if (!inView(e.x, e.y, 170)) continue;
+    const k = clamp(e.life / e.maxLife, 0, 1);
+    const sec = Math.max(0, Math.ceil(e.life));
+    const urgent = e.life < 2;
+    const pulse = 0.5 + 0.5 * Math.sin(now * (urgent ? 14 : 7));
+    if (e.kind === 'sale') {
+      g.save();
+      g.translate(e.x, e.y);
+      g.strokeStyle = urgent ? PAL.corruptHot : 'rgba(255,125,156,0.85)';
+      g.lineWidth = 3; g.globalAlpha = 0.32 + pulse * 0.32;
+      g.beginPath(); g.arc(0, 4, 36 + pulse * 3, 0, TAU); g.stroke();
+      g.globalAlpha = 1;
+      g.fillStyle = 'rgba(60,52,83,0.18)';
+      g.beginPath(); g.ellipse(0, 20, 26, 9, 0, 0, TAU); g.fill();
+      g.save(); g.rotate(Math.sin(now * 5) * 0.05);
+      g.fillStyle = '#ffe39a'; g.strokeStyle = PAL.ink; g.lineWidth = 2.5;
+      rr(g, -22, -26, 44, 42, 6); g.fill(); g.stroke();
+      g.fillStyle = PAL.rose; rr(g, -20, -9, 40, 9, 0); g.fill();
+      g.strokeStyle = PAL.ink; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(-22, -9); g.lineTo(22, -9); g.stroke();
+      g.beginPath(); g.moveTo(0, -26); g.lineTo(0, 16); g.stroke();
+      g.fillStyle = '#fffdf4'; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(-1, -2, 8, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = PAL.ink; g.font = '900 12px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText('%', -1, 2);
+      g.fillStyle = PAL.sun; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(-8, -29, 8, 5, -0.4, 0, TAU); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(8, -29, 8, 5, 0.4, 0, TAU); g.fill(); g.stroke();
+      g.restore();
+      const label = 'FLASH SALE ' + sec + 's';
+      g.font = '900 10px ui-monospace, monospace'; g.textAlign = 'center';
+      const tw = Math.max(92, g.measureText(label).width + 16);
+      g.fillStyle = 'rgba(60,52,83,0.88)'; rr(g, -tw / 2, -60, tw, 18, 6); g.fill();
+      g.fillStyle = urgent ? '#ffd0dc' : PAL.sun; g.fillText(label, 0, -47);
+      g.fillStyle = 'rgba(255,255,255,0.22)'; rr(g, -30, -39, 60, 5, 2.5); g.fill();
+      g.fillStyle = urgent ? PAL.corruptHot : PAL.rose; rr(g, -30, -39, Math.max(3, 60 * k), 5, 2.5); g.fill();
+      g.restore();
+    } else if (e.kind === 'billboard') {
+      g.save();
+      g.translate(e.skipX, e.skipY);
+      const inside = !player.dead && dist(player.x, player.y, e.skipX, e.skipY) <= e.skipRadius + 4;
+      g.save(); g.globalAlpha = inside ? 0.32 : 0.16 + pulse * 0.12; g.fillStyle = PAL.mint;
+      g.beginPath(); g.arc(0, 0, e.skipRadius, 0, TAU); g.fill(); g.restore();
+      g.strokeStyle = PAL.mint; g.lineWidth = inside ? 4 : 3; g.globalAlpha = 0.9;
+      g.beginPath(); g.arc(0, 0, e.skipRadius, 0, TAU); g.stroke();
+      if (e.skipT > 0) {
+        g.globalAlpha = 1; g.strokeStyle = '#fffdf4'; g.lineWidth = 5;
+        g.beginPath(); g.arc(0, 0, e.skipRadius - 4, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(e.skipT / e.skipHold, 0, 1)); g.stroke();
+      }
+      g.globalAlpha = 1; g.font = '900 9px ui-monospace, monospace'; g.textAlign = 'center';
+      const sl = e.skipT > 0 ? 'HOLD' : 'SKIP';
+      const sw = g.measureText(sl).width + 12;
+      g.fillStyle = 'rgba(60,52,83,0.85)'; rr(g, -sw / 2, 38, sw, 15, 5); g.fill();
+      g.fillStyle = PAL.mint; g.fillText(sl, 0, 49);
+      g.restore();
+      g.save();
+      g.translate(e.x, e.y);
+      g.fillStyle = 'rgba(60,52,83,0.18)';
+      g.beginPath(); g.ellipse(0, 24, 34, 10, 0, 0, TAU); g.fill();
+      g.strokeStyle = PAL.ink; g.lineWidth = 3.5;
+      g.beginPath(); g.moveTo(-14, 8); g.lineTo(-18, 24); g.moveTo(14, 8); g.lineTo(18, 24); g.stroke();
+      g.fillStyle = '#dfe8ee'; g.strokeStyle = PAL.ink; g.lineWidth = 2.5;
+      rr(g, -32, -28, 64, 42, 5); g.fill(); g.stroke();
+      g.fillStyle = urgent ? '#ffd0dc' : '#dff6ff'; g.lineWidth = 2;
+      rr(g, -26, -22, 52, 30, 3); g.fill(); g.stroke();
+      g.fillStyle = urgent ? PAL.corruptHot : PAL.adBlue;
+      g.beginPath(); g.moveTo(-5, -17); g.lineTo(8, -7); g.lineTo(-5, 3); g.closePath(); g.fill();
+      g.fillStyle = PAL.ink; g.fillRect(-32, -31, 26, 5);
+      g.fillStyle = PAL.sun; g.beginPath(); g.arc(27, -30, 3.5 + pulse * 1.2, 0, TAU); g.fill();
+      const label = 'AD ' + sec + 's';
+      g.font = '900 10px ui-monospace, monospace'; g.textAlign = 'center';
+      const lw = g.measureText(label).width + 18;
+      g.fillStyle = 'rgba(60,52,83,0.88)'; rr(g, -lw / 2, -58, lw, 18, 6); g.fill();
+      g.fillStyle = urgent ? '#ffd0dc' : '#dff6ff'; g.fillText(label, 0, -45);
+      g.fillStyle = 'rgba(255,255,255,0.22)'; rr(g, -26, 18, 52, 4, 2); g.fill();
+      g.fillStyle = urgent ? PAL.corruptHot : PAL.adBlue; rr(g, -26, 18, Math.max(3, 52 * k), 4, 2); g.fill();
+      g.restore();
+    }
   }
 }
 
@@ -6158,6 +6572,9 @@ function startWave(n, opts = {}) {
   game.waveClearedCount = 0;
   game.waveUpgradesBought = 0;
   game.waveRestartPending = false;
+  clearAdEvents();
+  game.adEventT = rand(11, 16);
+  game.adEventIdx = 0;
   save.wave = n;
   if (n === LATE_WAVE_START) grantAchievement('beyond_ladder');
   if (n === 15) grantAchievement('tea_break');
@@ -6213,6 +6630,7 @@ function waveCleared(n) {
   game.waveJoyEarned = (game.waveJoyEarned || 0) + bonus;
   gainXp(5 + n * 2);
   save.stats.waves = (save.stats.waves || 0) + 1;
+  clearAdEvents();
   game.waveClearedCount = plan.count;
   if (n >= 5) {
     if (player.cls === 'blocker') grantAchievement('shield_wall');
@@ -6773,6 +7191,7 @@ function bossDefeated(m) {
   world.clarityDirty = true;
   for (const o of monsters) if (o !== m) { o.dead = true; o.deathT = 0.1; burst(o.x, o.y, o.color, 8, { speed: 80, life: 0.8, size: 3 }); }
   clearPopups(true);
+  clearAdEvents();
   hazards.length = 0;
   for (const b of bots) {
     b.state = 'wander'; b.stateT = rand(3, 1); b.target = null;
@@ -6791,6 +7210,7 @@ function bossDefeated(m) {
 }
 function winGame() {
   if (game.won) return;
+  clearAdEvents();
   game.won = true;
   save.won = true;
   save.bossDefeated = true;
@@ -7130,28 +7550,30 @@ function aimUsingMouse() {
    Picking nearest-to-player here made swings bend toward whichever ad happened
    to be underfoot; this keeps them on the one you are actually pointing at.
    Hidden mimics stay invisible to aim assist until revealed. */
-function nearestTargetInCone(x, y, angle, range, cone) {
+function nearestTargetInCone(x, y, angle, range, cone, includeEvents = false) {
   let best = null, bestOff = Infinity, bestD = Infinity;
-  for (const m of monsters) {
-    if (m.dead || m.hidden || m.spawnT > 0) continue;
+  const consider = (m) => {
+    if (m.dead || m.hidden || m.spawnT > 0) return;
     const d = dist(x, y, m.x, m.y);
-    if (d > range + (m.r || 0)) continue;
+    if (d > range + (m.r || 0)) return;
     let da = Math.atan2(m.y - y, m.x - x) - angle;
     da = Math.atan2(Math.sin(da), Math.cos(da));
     const off = Math.abs(da);
     // a big body gets a little grace, but never enough to drag aim sideways
     const slack = Math.min(Math.atan2(m.r || 0, Math.max(d, 1)), 0.18);
-    if (off > cone + slack) continue;
+    if (off > cone + slack) return;
     if (off < bestOff - 0.015 || (Math.abs(off - bestOff) <= 0.015 && d < bestD)) {
       bestOff = off; bestD = d; best = m;
     }
-  }
+  };
+  for (const m of monsters) consider(m);
+  if (includeEvents) for (const m of adEventPseudos()) consider(m);
   return best;
 }
 
 /* the angle an attack should actually leave at */
 function assistAim(angle, range, cone) {
-  const t = nearestTargetInCone(player.x, player.y, angle, range, cone);
+  const t = nearestTargetInCone(player.x, player.y, angle, range, cone, true);
   return t ? angleTo(player.x, player.y, t.x, t.y) : angle;
 }
 
@@ -7369,6 +7791,7 @@ function update(dt) {
     updateMonsters(dt);
     updateBots(dt);
     updateTurrets(dt);
+    updateAdEvents(dt);
   } else if (game.state === 'dying') {
     updatePlayer(dt);
     updateMonsters(dt);
@@ -10708,6 +11131,7 @@ function render() {
   drawGroundDecor();
   drawPickups();
   drawScene();
+  drawAdEvents();
   drawRings();
   drawHazards();
   drawBeams();
