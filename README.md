@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.11.5 · Back to the hand-drawn island** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
+**v0.11.5 · Back to the hand-drawn island** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
 
 A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -263,7 +263,7 @@ It is not a sad story. The ocean is still warm, the kettle still works, and the 
 
 ## Patch notes
 
-The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes). The version on the title card always matches the top entry. Recent releases:
+The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md). The version on the title card always matches the top entry. Recent releases:
 
 | Version | Date | Headline |
 | --- | --- | --- |
