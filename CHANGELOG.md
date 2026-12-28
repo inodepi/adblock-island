@@ -1,10 +1,10 @@
 # Patch notes
 
-All notable changes to AdBlock Island. The game is `index.html` plus a small `assets/cc0/` folder, and the version shown on the title card (bottom right) matches the latest entry here.
+All notable changes to AdBlock Island. The game is a single `index.html`, and the version shown on the title card (bottom right) matches the latest entry here.
 
 Format: [Semantic Versioning](https://semver.org/). Dates are YYYY-MM-DD. Every release since the first build is listed below, newest first.
 
-> **v0.11.x branch note.** The game is one static `index.html` plus runtime CC0 files in `assets/cc0/`. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
+> **v0.11.x branch note.** The game is one static `index.html` again. v0.11.2–v0.11.4 briefly added CC0 scenery, FX, recorded audio and a painted menu; v0.11.5 rolled those back to the hand-drawn/synth v0.11.1 build, keeping the v0.11.4 victory fanfare. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
 
 ## Still pending
 
@@ -40,6 +40,22 @@ All online co-op code, the room desk and the Vercel deployment were removed in v
 The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves are reported by the browser and can be forged; server rules only keep entries validated, one per browser, and max-only.
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
+
+## v0.11.5 — Back to the hand-drawn island (2026-12-29)
+
+A rollback of the v0.11.2–v0.11.4 visual and audio experiment. The map, title scene, audio engine and packaging return to the v0.11.1 hand-drawn single-file build, keeping only the v0.11.4 victory fanfare.
+
+### Reverted
+- **Old island map & hand-drawn art:** restored the v0.11.1 coastline, plaza/bench/plaza/dock/Mira coordinates, paths, landmarks, Canvas-filled grass/sand/path/plaza tiles with textures, decor and minimap colors. Removed the CC0 Kenney terrain tiles, CC0 trees/rocks/towers/campfires, solid-prop blockers and CC0 particle-FX sprites.
+- **Old title scene:** restored the animated hand-drawn Canvas welcome scene instead of the painted CC0 beach backdrop.
+- **Synth audio restored:** removed recorded CC0 music/ambience/SFX and the HTMLAudio sample/loop players; Web Audio synthesis drives music, ambience and SFX again (no audio files).
+- **Single-file packaging:** deleted `assets/` (~3.9 MB) and `CREDITS.md`; removed `tests/assets.mjs` and returned to 8 suites. Help panel, README and tests again describe a single self-contained HTML file with no third-party assets.
+
+### Kept
+- **Victory fanfare (v0.11.4):** the full-screen wave victory banner still opens with the ~2.4s synth fanfare; `victory.mjs` still asserts the cue.
+- All v0.11.1 gameplay (9 classes, controllers, Christmas event, Finds, Mira, scoreboard, kindness wall, local co-op).
+
+---
 
 ## v0.11.4 — Victory fanfare (2026-12-20)
 

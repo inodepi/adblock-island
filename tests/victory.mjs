@@ -23,7 +23,6 @@ const stats = await page.locator('.wv-stat').count();
 if (stats !== 4) throw new Error('expected 4 victory stats, got ' + stats);
 const sfxLog = await page.evaluate(() => window.__sfxLog);
 if (!sfxLog.includes('victory')) throw new Error('victory fanfare did not play: ' + JSON.stringify(sfxLog));
-if (await page.evaluate(() => 'victory' in SAMPLE_SFX)) throw new Error('victory should use the synth fanfare, not a sample');
 const cont = await page.textContent('[data-panel-action="victorycontinue"]');
 if (!/continue/i.test(cont)) throw new Error('missing Continue button');
 await page.click('[data-panel-action="victorycontinue"]');

@@ -1,47 +1,31 @@
 # AdBlock Island
 
-**v0.11.4 · Victory fanfare** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
+**v0.11.5 · Back to the hand-drawn island** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://inodepi.github.io/projects/adblock-island/#patch-notes)
 
-A cozy wave RPG, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
+A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
-The game is one `index.html` plus a small `assets/cc0/` folder (about 3.9 MB) of public-domain scenery, a painted menu backdrop, particle FX and recorded audio — no build step, no CDN, no fonts, no accounts, no trackers. Characters, UI, the ocean and combat effects are hand-drawn in Canvas 2D; audio falls back to synthesized Web Audio if files fail. The only optional network feature is the global scoreboard on Supabase (off by default).
+Everything is self-contained: no build step, no CDN, no images, no fonts, no accounts, no trackers. The island is drawn with the Canvas 2D API, and the ocean, lo-fi chords and sound effects are synthesized with the Web Audio API. The only optional network feature is the global scoreboard on Supabase (off by default).
 
 ```
-index.html          ← the entire game logic, markup, CSS, Canvas renderer, audio engine
-assets/cc0/         ← CC0 runtime assets: terrain tiles, props, particle FX, menu painting, OGG audio
-CREDITS.md          ← CC0 creators and licence sources
+index.html   ← the entire game (markup + CSS + renderer + audio + logic)
 ```
 
 ## Status: beta
 
-**v0.11.4 is a beta.** The island plays end to end — nine redesigned classes, two companions, a new summer-village island map with CC0 scenery, a painted main-menu beach, recorded audio/FX and a full victory fanfare, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+**v0.11.5 is a beta.** The island plays end to end in one hand-drawn HTML file — nine redesigned classes, two companions, an old-map welcome scene, synth audio, the wave victory fanfare, a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.11.4 — Victory fanfare.** Gives the full-screen wave victory banner its own celebratory synth fanfare, restores the built-in fanfare for boss/island victories instead of the fire-spell sample, and keeps everything from v0.11.3. See the [patch notes](CHANGELOG.md#v0114--victory-fanfare-2026-12-20).
+> **v0.11.5 — Back to the hand-drawn island.** Rolls the map, title scene and audio back to the v0.11.1 single-file Canvas/Web Audio build, removes the CC0 `assets/` folder and `CREDITS.md`, and keeps the v0.11.4 victory fanfare. See the [patch notes](CHANGELOG.md#v0115--back-to-the-hand-drawn-island-2026-12-29).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
 
-## What's new in v0.11.4 — Victory fanfare
+## What's new in v0.11.5 — Back to the hand-drawn island
 
-- **Wave victory sound:** opening the **Wave N cleared!** banner plays a ~2.4-second rising C-major synth fanfare ending on a held chord with a soft sparkle, replacing the generic modal click.
-- **Boss & island victories:** `victory` uses the built-in Web Audio fanfare instead of the `spell_fire_02.ogg` sample; volume/mute controls still apply.
-- **Tests:** `victory.mjs` checks the victory cue fires and uses the synth fanfare.
-
-## What's new in v0.11.3 — Painted main-menu beach
-
-- **Painted main menu:** the title screen uses *Beach background* by quantumelle (CC0) — palm, sea and sand — as a full-screen backdrop instead of the hand-drawn Canvas scene, and it stays fixed while scrolling on phones.
-- **Overlay-only title canvas:** the title canvas now only adds gentle sun glints (and Christmas snow in December), with a still frame under reduced motion.
-- **Credits:** `assets/cc0/title/beach_menu.jpg` + licence note; quantumelle credited in `CREDITS.md`. `assets.mjs` checks the backdrop loads and is applied.
-
-## What's new in v0.11.2 — Summer village, scenery & sound
-
-- **New island map:** redesigned coastline with a west cove and east dock peninsula, central village plaza, east-forest pond, north lookout terrace and a new path network. Spawn, bench, plaza, dock, Mira's route, lighthouse/arcade, boss and minimap all move to match; solid trees/rocks/towers block movement and landmarks are reachable.
-- **CC0 scenery:** Kenney Tower Defense top-down 64×64 terrain tiles (with per-cell autotiling) for grass/meadow, sand, dirt paths, plaza/stone and lookout; 100+ Kenney trees, bushes, rocks, towers, stone platforms and campfires. Hand-drawn characters, dock, stall, bench, lighthouse and title stay.
-- **CC0 visual FX:** particle textures (slash, magic, smoke, sparks, stars, twirls, flame) add sprite FX to attacks, skills, dashes, crits, kills, cleanses and campfires.
-- **CC0 audio:** *Feel Good Island Loop* music, *Beach Ocean Waves* ambience, and recorded SFX from Kenney Interface Sounds, Kenney RPG Audio and 80 CC0 RPG SFX (swings, spells, hits, coins, monsters, UI) with synthesized fallback for unmapped cues.
-- **Packaging:** new `assets/cc0/` folder (~3.7 MB runtime files) + `CREDITS.md`; the game is no longer a single file, and all third-party files are CC0.
-- **Tests:** new `assets.mjs` validates assets load, map walkability/connectivity, solid props, FX and audio; 9 suites total.
+- **Old island map & art restored:** the hand-drawn Canvas coastline, paths, landmarks, tile textures, props, title scene and minimap from v0.11.1 are back; CC0 terrain/prop/particle visuals and solid-prop blockers are gone.
+- **Old title scene restored:** the animated hand-drawn Canvas welcome scene returns in place of the painted CC0 beach backdrop.
+- **Single file again:** removed `assets/` (~3.9 MB) and `CREDITS.md`; recorded CC0 music/ambience/SFX are gone and Web Audio synthesis again provides music, ambience and all SFX — except the v0.11.4 victory fanfare, which stays.
+- **Tests:** back to the 8 single-file suites; `victory.mjs` still checks the victory fanfare cue.
 
 ## What's new in v0.11.1 — Controllers & Christmas
 
@@ -214,7 +198,7 @@ The island is you plus two companions drawn from Firewall, Plaintext, Lorekeeper
 
 ## Deploying to GitHub Pages
 
-There is no build step. Any static host will do — upload `index.html` together with the `assets/` folder (and `.nojekyll`).
+There is no build step. Any static host will do.
 
 1. Put `index.html` (and `.nojekyll`) at the root of a repository.
 2. Open **Settings → Pages**.
@@ -239,12 +223,10 @@ Clearing site data removes all of it. Run progress is never saved.
 ```
 adblock-island/
 ├── index.html          # the whole game: markup, styles, canvas renderer, audio, logic
-├── assets/cc0/         # CC0 terrain tiles, particle FX, OGG SFX/music/ambience
-├── CREDITS.md          # CC0 creators, sources and licence notes
 ├── api/                # removed in v0.11.0
 ├── tests/              # Playwright suites + static test server
 │   ├── serve.cjs
-│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / controller.mjs / christmas.mjs / assets.mjs / scoreboard.mjs
+│   ├── smoke.mjs / waves.mjs / victory.mjs / finds.mjs / classes.mjs / controller.mjs / christmas.mjs / scoreboard.mjs
 │   └── run.sh
 ├── screenshots/        # older captures from before the 0.11 welcome redesign
 ├── CHANGELOG.md
@@ -261,11 +243,11 @@ npx playwright install chromium
 bash run.sh
 ```
 
-Nine suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `assets` (CC0 files return 200, tiles/props load, new map landmarks reachable and blocked by solid props, FX and recorded audio work) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
+Eight suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
 
 ## Performance notes
 
-The renderer targets 60 fps on phones and a calm 30–60 fps on desktop. It is a single canvas with a y-sorted scene, a cached minimap and throttled floating text. Behind the painted menu backdrop, the title canvas runs a lightweight glint/snow overlay only while the title is visible, capped at 2× DPR and frozen with reduced motion. Settings can turn off particles, screen shake, scanlines and damage numbers.
+The renderer targets 60 fps on phones and a calm 30–60 fps on desktop. It is a single canvas with a y-sorted scene, a cached minimap and throttled floating text. The welcome scene runs its own lightweight canvas loop only while the title is visible, capped at 2× DPR and frozen with reduced motion. Settings can turn off particles, screen shake, scanlines and damage numbers.
 
 ## Backstory
 
@@ -285,9 +267,6 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 | Version | Date | Headline |
 | --- | --- | --- |
-| [0.11.4](CHANGELOG.md#v0114--victory-fanfare-2026-12-20) | 2026-12-20 | Celebratory synth fanfare for the wave victory banner; built-in victory cue restored for boss/island victories |
-| [0.11.3](CHANGELOG.md#v0113--painted-main-menu-beach-2026-12-20) | 2026-12-20 | Painted CC0 beach backdrop for the main menu; overlay-only title canvas; credits + test updated |
-| [0.11.2](CHANGELOG.md#v0112--summer-village-scenery--sound-2026-12-20) | 2026-12-20 | New summer-village island map, CC0 scenery/props, particle FX sprites, recorded CC0 music/ambience/SFX, `assets/` folder + credits |
 | [0.11.1](CHANGELOG.md#v0111--controllers--christmas-2026-12-20) | 2026-12-20 | Controller support (main + local co-op P2), Christmas event (Dec 1–Jan 6) with snow, lights, event medals and looks |
 | [0.11.0](CHANGELOG.md#v0110--cozy-wave-rpg-2026-12-20) | 2026-12-20 | Welcome redesign, class redesign + renames, pure wave ladder, victory banner, Finds, Mira’s shop, Supabase scoreboard, online/Vercel removed |
 | [0.10.0](CHANGELOG.md#v0100--blob-room-fallback-2026-11-09) | 2026-11-09 | Blob-backed room service fallback (now removed) |
@@ -303,9 +282,9 @@ The full history lives in **[CHANGELOG.md](CHANGELOG.md)** and on the [live patc
 
 ## Disclaimer
 
-AdBlock Island is **my own original work** — written, drawn, composed and play-tested by me, [@inodepi](https://github.com/inodepi), as a solo project. Every part of it is hand-written: the Canvas 2D renderer, the character art (drawn procedurally in code), the Web Audio synth engine, the UI, and the writing; scenery tiles, particle textures, the main-menu painting and recorded audio come from CC0 public-domain packs credited in `CREDITS.md`.
+AdBlock Island is **my own original work** — written, drawn, composed and play-tested by me, [@inodepi](https://github.com/inodepi), as a solo project. Every part of it is hand-written: the Canvas 2D renderer, the character art (drawn procedurally in code, no image files), the Web Audio soundtrack and sound effects, the UI, and the writing. CraftPix free sprites were used only as visual style reference; no third-party assets are included.
 
-- **Assets.** Original code, prose, UI and Canvas character art are hand-written. Scenery tiles/props, particle textures, the main-menu painting and recorded audio are public-domain CC0 assets by Kenney.nl, rubberduck, Brandon Morris, Jasinski and quantumelle (OpenGameArt), stored as runtime PNG/JPG/OGG files in `assets/cc0/` and credited in [CREDITS.md](CREDITS.md). No paid or attribution-required assets, no CDNs, no tracking scripts.
+- **No third-party assets.** No images, sprites, fonts, audio files, libraries, frameworks, CDNs or tracking scripts are used. The single `index.html` is the whole thing.
 - **No affiliation.** It is a work of parody and a small non-commercial joke about ad fatigue. Not affiliated with, endorsed by, or connected to any ad blocker, browser, advertiser, or platform. All ads, brands and characters are fictional.
 - **No tracking.** Notes, medals, settings, cosmetics and lifetime bests stay in `localStorage`. The optional global scoreboard sends only a random browser UUID, your chosen island name, class and best cleared wave to the game's Supabase project — and only when you open the board or turn posting on.
 - **Licence.** The source is public so it can be read and learned from; please don't republish it as your own. If you want to reuse a piece of it, ask first.
