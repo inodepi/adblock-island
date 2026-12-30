@@ -41,6 +41,23 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.12.4 — Organic island shape & Mira’s boat (2026-12-30)
+
+Replaces tile-grid coast rendering with a true organic island silhouette and gives Mira her own boat.
+
+### Island
+- **Continuous organic coastline:** an analytic lobed island outline with a southern cove bulge replaces the per-tile coast; terrain is rendered per sub-tile pixel from continuous terrain classification, producing smooth curved shoreline, beach band, paths and plaza edges instead of blocky tiles.
+- **Smooth minimap & static:** minimap base and corruption overlay are generated/clipped from the same continuous coast; corruption stays inside the curved island.
+- **Consistent collision:** land/water checks use the continuous coast field so walkability matches the visual shoreline; all landmarks remain on land and reachable.
+
+### Mira’s boat
+- Added a pixel-art shop boat moored in the water beside Mira’s store: cream hull, pink/teal stripes, striped canopy, heart pennant and portholes, with gentle bobbing and pixel ripples.
+
+### Tests
+- `rules.mjs` now checks smooth sub-tile coastal tiles and that Mira’s boat sprite exists in water; 11 suites pass; version bumped to v0.12.4.
+
+---
+
 ## v0.12.3 — Rounder shore & crisp character pixelation (2026-12-30)
 
 A quick follow-up on the two visual rough edges from v0.12.2; gameplay/rules are unchanged.

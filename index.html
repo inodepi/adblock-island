@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.12.3). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.12.4). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -1884,7 +1884,7 @@ h1.logo span{color:#5fd8cc!important}
       <ul id="questList"></ul>
     </div>
     <div class="minimap-card card">
-      <canvas id="minimap" width="368" height="280" aria-label="Island minimap"></canvas>
+      <canvas id="minimap" width="184" height="140" aria-label="Island minimap"></canvas>
       <div class="mini-label">island map</div>
     </div>
   </div>
@@ -1941,7 +1941,7 @@ h1.logo span{color:#5fd8cc!important}
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.12.3</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.12.4</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -2117,7 +2117,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.12.3';
+const VERSION = '0.12.4';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -2756,6 +2756,7 @@ const MIRA = {
   moving: false, bubble: '', bubbleT: 0, hailCd: 4, greetCd: 6, waitT: 2.2,
   wp: 1, dir: 1, waveT: 0, talked: false, wasNear: false, byeCd: 0, greetedOnce: false
 };
+const MIRA_BOAT = { x: 1344, y: 2106 };
 const BOSS_CLARITY = 0.33;
 const WIN_CLARITY = 0.70;
 /* One boss can wake per run: after the island reaches 33% clarity, each new
@@ -2785,6 +2786,42 @@ function distToPath(x, y) {
   }
   return best;
 }
+function islandAngleDiff(a, b) {
+  let d = a - b;
+  while (d > Math.PI) d -= TAU;
+  while (d < -Math.PI) d += TAU;
+  return d;
+}
+function islandRadiusAt(a) {
+  // organic lobed outline with a soft southern beach bulge for the dock/Mira cove
+  return 0.955
+    + 0.045 * Math.sin(2 * a + 0.9)
+    + 0.030 * Math.sin(3 * a - 0.6)
+    + 0.022 * Math.sin(5 * a + 1.4)
+    + 0.015 * Math.cos(7 * a + 0.2)
+    + 0.10 * Math.exp(-(islandAngleDiff(a, 1.75) ** 2) / 0.55);
+}
+function coastValue(x, y) {
+  if (x < 8 || y < 8 || x > WORLD_W - 8 || y > WORLD_H - 8) return -1;
+  const nx = (x - CX) / RX, ny = (y - CY) / RY;
+  return islandRadiusAt(Math.atan2(ny, nx)) - Math.hypot(nx, ny);
+}
+function terrainAtWorld(x, y) {
+  const cv = coastValue(x, y);
+  if (cv <= 0) return T_WATER;
+  let type;
+  if (cv <= 0.115) type = T_SAND;
+  else {
+    const meadow = Math.sin(x * 0.0042 + 1.2) + Math.sin(y * 0.0051 - 0.7) + Math.sin((x + y) * 0.0024);
+    type = meadow > 1.05 ? T_MEADOW : T_GRASS;
+  }
+  if (dist(x, y, SPAWN.x, SPAWN.y) < 130) type = T_SAND;
+  if (dist(x, y, SHOPKEEPER.x, SHOPKEEPER.y + 20) < 155) type = T_SAND;
+  if (type === T_GRASS && dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius + 56) type = T_SAND;
+  if (distToPath(x, y) < 44) type = T_PATH;
+  if (dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius) type = T_PLAZA;
+  return type;
+}
 const idx = (c, r) => r * COLS + c;
 const tileCenter = (c, r) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE });
 
@@ -2810,21 +2847,7 @@ function generateWorld() {
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const x = (c + 0.5) * TILE, y = (r + 0.5) * TILE;
-      const nx = (x - CX) / RX, ny = (y - CY) / RY;
-      const a = Math.atan2(ny, nx);
-      const wobble = Math.sin(a * 3 + 1.7) * 0.042 + Math.sin(a * 5 - 0.6) * 0.028 + (hash2(c, r) - 0.5) * 0.018;
-      const d = Math.hypot(nx, ny) + wobble;
-      let type = T_WATER;
-      if (d < 0.845) type = T_GRASS;
-      else if (d < 0.97) type = T_SAND;
-      if (type === T_GRASS) {
-        const meadow = Math.sin(x * 0.0042 + 1.2) + Math.sin(y * 0.0051 - 0.7) + Math.sin((x + y) * 0.0024);
-        if (meadow > 1.05) type = T_MEADOW;
-      }
-      if (type !== T_WATER && distToPath(x, y) < 44) type = T_PATH;
-      if (type !== T_WATER && dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius) type = T_PLAZA;
-      // a soft sand ring around the plaza
-      if (type === T_GRASS && dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius + 56) type = T_SAND;
+      const type = terrainAtWorld(x, y);
       world.type[idx(c, r)] = type;
       world.corrupt[idx(c, r)] = 0;
       world.variant[idx(c, r)] = Math.floor(rng() * 255);
@@ -2923,13 +2946,10 @@ world.clarity = function () {
   return world.clarityCache;
 };
 world.tileAt = function (x, y) {
-  const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
-  if (c < 0 || r < 0 || c >= COLS || r >= ROWS) return T_WATER;
-  return world.type[idx(c, r)];
+  return terrainAtWorld(x, y);
 };
 world.isLand = function (x, y) {
-  if (x < 8 || y < 8 || x > WORLD_W - 8 || y > WORLD_H - 8) return false;
-  return world.tileAt(x, y) !== T_WATER;
+  return coastValue(x, y) > 0;
 };
 world.solids = LANDMARK_SOLIDS;
 world.canWalk = function (x, y, radius = 14) {
@@ -8662,88 +8682,63 @@ function terrainClass(t) {
   if (t === T_PLAZA) return 4;
   return 2;
 }
-function roundedTerrainTile(c, r) {
+const tilePixelCache = {};
+function tilePixelData(type, variant) {
+  const key = type + ':' + variant;
+  if (tilePixelCache[key]) return tilePixelCache[key];
+  const cv = pixelTileSprite(type, variant);
+  const data = cv.getContext('2d').getImageData(0, 0, 32, 32).data;
+  tilePixelCache[key] = data;
+  return data;
+}
+function smoothTerrainTile(c, r) {
   if (!world.tileCache) world.tileCache = new Map();
   const key = c + ',' + r;
   const hit = world.tileCache.get(key);
   if (hit) return hit;
-  const i = idx(c, r);
-  const t = world.type[i];
-  const cls = terrainClass(t);
   const cv = makePixelCanvas(32, 32);
   const g = cv.getContext('2d');
-  g.imageSmoothingEnabled = false;
-  g.drawImage(pixelTileSprite(t, world.variant[i] % 4), 0, 0);
-  const getT = (dc, dr) => {
-    const nc = c + dc, nr = r + dr;
-    if (nc < 0 || nr < 0 || nc >= COLS || nr >= ROWS) return T_WATER;
-    return world.type[idx(nc, nr)];
-  };
-  const nT = getT(0, -1), eT = getT(1, 0), sT = getT(0, 1), wT = getT(-1, 0);
-  // soft white foam / wet-sand trim inside coastal land tiles (before rounding cuts)
-  if (cls !== 0) {
-    const variant = world.variant[i] % 4;
-    const foam = '#fff8ec', wet = '#e2c58f';
-    if (nT === T_WATER) {
-      pxp(g, 2, 2, 28, 2, foam); pxp(g, 5, 3, 4, 1, '#d7f8f8'); pxp(g, 18 + variant, 3, 5, 1, '#d7f8f8');
-      if (cls === 1) pxp(g, 2, 5, 28, 2, wet);
-    }
-    if (sT === T_WATER) {
-      pxp(g, 2, 28, 28, 2, foam); pxp(g, 6 + variant, 29, 4, 1, '#d7f8f8'); pxp(g, 16, 29, 5, 1, '#d7f8f8');
-      if (cls === 1) pxp(g, 2, 25, 28, 2, wet);
-    }
-    if (wT === T_WATER) {
-      pxp(g, 2, 2, 2, 28, foam); pxp(g, 3, 7, 1, 4, '#d7f8f8'); pxp(g, 3, 18 + variant, 1, 5, '#d7f8f8');
-      if (cls === 1) pxp(g, 5, 2, 2, 28, wet);
-    }
-    if (eT === T_WATER) {
-      pxp(g, 28, 2, 2, 28, foam); pxp(g, 29, 6 + variant, 1, 4, '#d7f8f8'); pxp(g, 29, 16, 1, 5, '#d7f8f8');
-      if (cls === 1) pxp(g, 25, 2, 2, 28, wet);
-    }
-  }
-  const R = 14;
-  const corners = [
-    { sx: 0, sy: 0, a: nT, b: wT, diag: getT(-1, -1) }, { sx: 1, sy: 0, a: nT, b: eT, diag: getT(1, -1) },
-    { sx: 0, sy: 1, a: sT, b: wT, diag: getT(-1, 1) }, { sx: 1, sy: 1, a: sT, b: eT, diag: getT(1, 1) }
-  ];
-  for (const cor of corners) {
-    const ca = terrainClass(cor.a), cb = terrainClass(cor.b), cd = terrainClass(cor.diag);
-    // concave water corner (water only diagonally touching): carve a small rounded bay
-    if (cls !== 0 && ca === cls && cb === cls && cd === 0) {
-      const Rd = 6;
-      for (let dy = 0; dy <= Rd; dy++) {
-        for (let dx = 0; dx <= Rd; dx++) {
-          const d2 = dx * dx + dy * dy;
-          const px = cor.sx ? 31 - dx : dx, py = cor.sy ? 31 - dy : dy;
-          if (d2 <= Rd * Rd) g.clearRect(px, py, 1, 1);
-          else if (d2 <= (Rd + 1) * (Rd + 1) && (dx < Rd || dy < Rd)) {
-            g.fillStyle = '#fff8ec'; g.fillRect(px, py, 1, 1);
+  const img = g.createImageData(32, 32);
+  const data = img.data;
+  const cellVar = world.variant[idx(c, r)] % 4;
+  for (let ty = 0; ty < 32; ty++) {
+    const wy = r * TILE + (ty + 0.5) * (TILE / 32);
+    for (let tx = 0; tx < 32; tx++) {
+      const wx = c * TILE + (tx + 0.5) * (TILE / 32);
+      const cvv = coastValue(wx, wy);
+      const off = (ty * 32 + tx) * 4;
+      if (cvv <= 0.001) {
+        // transparent ocean background, with shallow tint and curved foam just off the beach
+        if (cvv > -0.075) {
+          const sh = hash2(Math.floor(wx / 7), Math.floor(wy / 5));
+          if (cvv > -0.018 && sh > 0.22) {
+            if (cvv > -0.009 || sh > 0.62) { data[off] = 255; data[off + 1] = 248; data[off + 2] = 236; data[off + 3] = 245; }
+            else { data[off] = 150; data[off + 1] = 224; data[off + 2] = 236; data[off + 3] = 95; }
+          } else if (cvv > -0.040) {
+            data[off] = 150; data[off + 1] = 224; data[off + 2] = 236; data[off + 3] = 68;
+          } else {
+            data[off] = 92; data[off + 1] = 184; data[off + 2] = 210; data[off + 3] = 42;
           }
         }
+        continue;
       }
-      continue;
-    }
-    if (ca === cls || cb === cls || ca !== cb) continue;
-    const isWater = ca === 0;
-    const patch = isWater ? null : pixelTileSprite(cor.a, world.variant[i] % 4);
-    for (let dy = 0; dy < R; dy++) {
-      const cut = Math.floor(R - Math.sqrt(Math.max(0, R * R - (R - dy) * (R - dy))));
-      for (let dx = 0; dx < cut; dx++) {
-        const px = cor.sx ? 31 - dx : dx, py = cor.sy ? 31 - dy : dy;
-        if (isWater) {
-          g.clearRect(px, py, 1, 1);
-        } else {
-          g.drawImage(patch, px, py, 1, 1, px, py, 1, 1);
+      const type = terrainAtWorld(wx, wy);
+      const src = tilePixelData(type, (cellVar + type) % 4);
+      const si = (ty * 32 + tx) * 4;
+      data[off] = src[si];
+      data[off + 1] = src[si + 1];
+      data[off + 2] = src[si + 2];
+      data[off + 3] = 255;
+      if (cvv < 0.016 && (type === T_SAND || type === T_GRASS)) {
+        const sh = hash2(Math.floor(wx / 6), Math.floor(wy / 6));
+        if (cvv < 0.007 || sh > 0.34) {
+          if (cvv < 0.0065) { data[off] = 255; data[off + 1] = 248; data[off + 2] = 236; }
+          else { data[off] = 225; data[off + 1] = 199; data[off + 2] = 145; }
         }
-      }
-      if (isWater && cls !== 0 && cut > 0) {
-        // foam pixels following the rounded shore curve
-        const fx = cor.sx ? 31 - cut : cut, fy = cor.sy ? 31 - dy : dy;
-        g.fillStyle = dy % 5 === 4 ? '#c6f3f6' : '#fff8ec';
-        g.fillRect(fx, fy, 1, 1);
       }
     }
   }
+  g.putImageData(img, 0, 0);
   world.tileCache.set(key, cv);
   return cv;
 }
@@ -8759,67 +8754,36 @@ function drawTiles() {
   for (let r = r0; r <= r1; r++) {
     for (let c = c0; c <= c1; c++) {
       const i = idx(c, r);
-      const type = world.type[i];
       const x = c * TILE, y = r * TILE;
-      if (type === T_WATER) {
-        const near =
-          (c > 0 && world.type[i - 1] !== T_WATER) || (c < COLS - 1 && world.type[i + 1] !== T_WATER) ||
-          (r > 0 && world.type[i - COLS] !== T_WATER) || (r < ROWS - 1 && world.type[i + COLS] !== T_WATER) ||
-          (c > 1 && world.type[i - 2] !== T_WATER) || (c < COLS - 2 && world.type[i + 2] !== T_WATER) ||
-          (r > 1 && world.type[i - COLS * 2] !== T_WATER) || (r < ROWS - 2 && world.type[i + COLS * 2] !== T_WATER);
-        if (near) {
-          // subtle rounded shallow-water glints near shore (no square cell fills)
-          const px = (hash2(c * 7, r * 11) * 12 + 4) | 0, py = (hash2(r * 5, c * 9) * 12 + 4) | 0;
-          g.fillStyle = 'rgba(180,236,244,0.20)';
-          g.fillRect(x + 8 + px, y + 8 + py, 14, 6);
-        }
-        continue;
-      }
-      const spr = roundedTerrainTile(c, r);
-      g.drawImage(spr, x, y, TILE + 1, TILE + 1);
-      if (xmas) {
+      g.drawImage(smoothTerrainTile(c, r), x, y, TILE + 1, TILE + 1);
+      const type = world.type[i];
+      if (xmas && coastValue(x + 32, y + 32) > 0.04) {
         const sh = hash2(c * 7 + 1, r * 5 + 2);
-        if (sh > 0.34) {
-          g.fillStyle = 'rgba(255,255,255,' + (0.10 + sh * 0.16).toFixed(2) + ')';
+        if (sh > 0.36) {
+          g.fillStyle = 'rgba(255,255,255,' + (0.10 + sh * 0.15).toFixed(2) + ')';
           g.fillRect(x, y, TILE + 1, TILE + 1);
         }
-        if (sh > 0.72) {
-          g.fillStyle = 'rgba(255,255,255,0.7)';
-          for (let k = 0; k < 4; k++) g.fillRect(x + 6 + k * 14, y + ((k % 2) ? 8 : 14), 10, 4);
-        }
       }
-      // corruption overlay (pixel glitch + tiny banner ads)
       const cor = world.corrupt[i];
-      if (cor > 0.02) {
-        const alpha = clamp(0.10 + cor * 0.34, 0, 0.46);
+      if (type !== T_WATER && cor > 0.02) {
+        const alpha = clamp(0.10 + cor * 0.36, 0, 0.48);
         const fillCol = cor > 0.72 ? '#4f376a' : cor > 0.38 ? '#62487e' : '#77608b';
-        const nW = c > 0 && world.type[i - 1] === T_WATER;
-        const nE = c < COLS - 1 && world.type[i + 1] === T_WATER;
-        const nN = r > 0 && world.type[i - COLS] === T_WATER;
-        const nS = r < ROWS - 1 && world.type[i + COLS] === T_WATER;
-        const R = 14;
-        const cutBlock = (bx, by) => {
-          const tx = bx / 2, ty = by / 2;
-          if (nN && nW && tx < R && ty < R && (tx - R) * (tx - R) + (ty - R) * (ty - R) > R * R) return true;
-          if (nN && nE && tx > 32 - R && ty < R && (tx - (32 - R)) * (tx - (32 - R)) + (ty - R) * (ty - R) > R * R) return true;
-          if (nS && nW && tx < R && ty > 32 - R && (tx - R) * (tx - R) + (ty - (32 - R)) * (ty - (32 - R)) > R * R) return true;
-          if (nS && nE && tx > 32 - R && ty > 32 - R && (tx - (32 - R)) * (tx - (32 - R)) + (ty - (32 - R)) * (ty - (32 - R)) > R * R) return true;
-          return false;
-        };
         g.globalAlpha = alpha;
         g.fillStyle = fillCol;
         for (let by = 0; by < TILE; by += 8) {
           for (let bx = 0; bx < TILE; bx += 8) {
+            if (coastValue(x + bx + 4, y + by + 4) <= 0.015) continue;
             const hv = hash2(c * 41 + bx, r * 37 + by + (world.variant[i] % 7));
-            if (hv < 0.24 + cor * 0.5 && !cutBlock(bx, by)) g.fillRect(x + bx, y + by, 8, 8);
+            if (hv < 0.24 + cor * 0.46) g.fillRect(x + bx, y + by, 8, 8);
           }
         }
         g.globalAlpha = alpha * 0.8;
         g.fillStyle = '#3c2a55';
         for (let by = 0; by < TILE; by += 8) {
           for (let bx = 0; bx < TILE; bx += 8) {
+            if (coastValue(x + bx + 4, y + by + 4) <= 0.015) continue;
             const hv = hash2(c * 17 + bx * 3, r * 23 + by * 3);
-            if (hv < cor * 0.22 && !cutBlock(bx, by)) g.fillRect(x + bx + 2, y + by + 2, 4, 4);
+            if (hv < cor * 0.22) g.fillRect(x + bx + 2, y + by + 2, 4, 4);
           }
         }
         g.globalAlpha = alpha * 0.95;
@@ -8829,42 +8793,22 @@ function drawTiles() {
           const gw = 8 + Math.floor(hv * 24) * 2;
           const gx = x + 4 + Math.floor(hash2(c + k, r) * 8) * 4;
           const gy = y + 4 + Math.floor(hash2(c, r + k) * 8) * 4;
-          if (Math.sin(t * (2 + k) + hv * 20) > 0.1) g.fillRect(gx, gy, gw, 4);
-        }
-        g.fillStyle = '#2c1f43';
-        for (let k = 0; k < 3; k++) {
-          const yy = y + 8 + ((k * 21 + Math.floor(t * 8 + hash2(c, r) * 10)) % (TILE - 12));
-          g.fillRect(x + 2, yy, TILE - 4, 2);
-        }
-        if (cor > 0.62) {
-          const hv = hash2(c * 9, r * 13);
-          if (hv > 0.56) {
-            g.globalAlpha = alpha * 0.94;
-            const bx = x + 8, by = y + 12 + Math.floor(hv * 12);
-            g.fillStyle = PIX_OUT; g.fillRect(bx, by, 32, 20);
-            g.fillStyle = ['#fffdf5', '#ffd6e2', '#dfe9ff'][Math.floor(hash2(c, r + 3) * 3)];
-            g.fillRect(bx + 2, by + 2, 28, 16);
-            g.fillStyle = '#ff5c8a'; g.fillRect(bx + 2, by + 2, 28, 4);
-            g.fillStyle = '#3c3453'; g.fillRect(bx + 5, by + 9, 16, 2); g.fillRect(bx + 5, by + 13, 10, 2);
-          }
+          if (Math.sin(t * (2 + k) + hv * 20) > 0.1 && coastValue(gx + gw / 2, gy + 2) > 0.015) g.fillRect(gx, gy, gw, 4);
         }
         g.globalAlpha = 1;
         const bloom = world.bloom ? world.bloom[i] : 0;
-        if (bloom > 0.01) { g.fillStyle = `rgba(221,255,235,${clamp(bloom * 0.42, 0, 0.5)})`; g.fillRect(x, y, TILE, TILE); }
-      } else if (world.bloom && world.bloom[i] > 0.01) {
+        if (bloom > 0.01 && coastValue(x + 32, y + 32) > 0.015) {
+          g.fillStyle = `rgba(221,255,235,${clamp(bloom * 0.42, 0, 0.5)})`;
+          g.fillRect(x, y, TILE, TILE);
+        }
+      } else if (world.bloom && world.bloom[i] > 0.01 && coastValue(x + 32, y + 32) > 0.015) {
         g.fillStyle = `rgba(255,255,240,${clamp(world.bloom[i] * 0.3, 0, 0.35)})`;
         g.fillRect(x, y, TILE, TILE);
-      }
-      if (cor <= 0.02 && hash2(c * 3, r * 11) > 0.972 && Math.sin(t * 2 + c + r) > 0.5) {
-        g.fillStyle = '#fffdf4';
-        const sx = x + 16 + Math.floor(hash2(c, r) * 6) * 4, sy = y + 16 + Math.floor(hash2(r, c) * 6) * 4;
-        g.fillRect(sx - 4, sy, 10, 2); g.fillRect(sx, sy - 4, 2, 10);
       }
     }
   }
 }
 
-/* --------------------------- pixel map sprites ---------------------------- */
 const PIX_FONT_3X5 = {
   A:['010','101','111','101','101'], B:['110','101','110','101','110'], C:['011','100','100','100','011'],
   D:['110','101','101','101','110'], E:['111','100','110','100','111'], F:['111','100','110','100','100'],
@@ -9069,6 +9013,18 @@ function pixelLandmarkSprite(kind) {
     ['#ffd6e2', '#d6f8ea', '#ffe39a'].forEach((col, i) => { P(g, 24 + i * 18, 48, 10, 10, '#201f33'); P(g, 26 + i * 18, 50, 6, 6, col); });
     // hat rack
     P(g, 78, 46, 12, 4, '#ff9eb5'); P(g, 81, 42, 6, 4, '#ffe39a'); P(g, 80, 50, 8, 2, '#201f33');
+  } else if (kind === 'miraboat') {
+    cv = makePixelCanvas(56, 34); g = cv.getContext('2d');
+    // Mira's moored shop boat: cream hull, pink/teal stripes, canopy and heart pennant
+    P(g, 8, 18, 40, 3, '#201f33'); P(g, 5, 21, 46, 3, '#201f33'); P(g, 8, 24, 40, 3, '#201f33'); P(g, 13, 27, 30, 2, '#201f33');
+    P(g, 9, 19, 38, 2, '#fff3d4'); P(g, 6, 22, 44, 2, '#fff3d4'); P(g, 10, 25, 36, 2, '#d9b184');
+    P(g, 6, 22, 44, 1, '#5fc9d9'); P(g, 10, 24, 36, 1, '#ff9eb5');
+    P(g, 27, 4, 2, 16, '#8a5a34'); P(g, 29, 5, 9, 6, '#201f33'); P(g, 30, 6, 7, 4, '#ff9eb5'); P(g, 33, 7, 2, 2, '#fff8ec');
+    for (let i = 0; i < 5; i++) P(g, 18 + i * 3, 11, 3, 7, i % 2 ? '#fff8ec' : '#ff7d9c');
+    P(g, 17, 10, 16, 2, '#201f33'); P(g, 17, 17, 16, 2, '#201f33');
+    P(g, 12, 16, 6, 3, '#63d3a5'); P(g, 41, 16, 6, 3, '#ffd05c');
+    P(g, 46, 12, 2, 14, '#8a5a34'); P(g, 48, 24, 4, 3, '#ffd166');
+    P(g, 14, 23, 3, 3, '#201f33'); P(g, 15, 24, 1, 1, '#9fe7c7'); P(g, 24, 23, 3, 3, '#201f33'); P(g, 25, 24, 1, 1, '#9fe7c7'); P(g, 36, 23, 3, 3, '#201f33'); P(g, 37, 24, 1, 1, '#9fe7c7');
   }
   pixelSpriteCache[key] = cv;
   return cv;
@@ -9314,6 +9270,22 @@ function drawBench() {
   g.drawImage(spr, Math.round(BENCH.x - w / 2), Math.round(BENCH.y + 40 - h), w, h);
   g.restore();
 }
+function drawMiraBoat() {
+  if (!inView(MIRA_BOAT.x, MIRA_BOAT.y, 160)) return;
+  const g = ctx;
+  const t = game.worldTime;
+  const spr = pixelLandmarkSprite('miraboat');
+  const w = spr.width * 2, h = spr.height * 2;
+  const bob = Math.round(Math.sin(t * 1.5) * 2);
+  g.save();
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = 'rgba(215,248,248,0.7)';
+  for (let i = 0; i < 3; i++) g.fillRect(Math.round(MIRA_BOAT.x - 34 + i * 26 + Math.sin(t * 1.2 + i) * 3), Math.round(MIRA_BOAT.y + 26), 16, 2);
+  g.fillStyle = 'rgba(32,74,92,0.22)';
+  g.fillRect(Math.round(MIRA_BOAT.x - 30), Math.round(MIRA_BOAT.y + 22 + bob), 60, 4);
+  g.drawImage(spr, Math.round(MIRA_BOAT.x - w / 2), Math.round(MIRA_BOAT.y - h / 2 + bob), w, h);
+  g.restore();
+}
 function drawDock() {
   if (!inView(DOCK.x, DOCK.y, 300)) return;
   const g = ctx;
@@ -9343,7 +9315,6 @@ function drawShopkeeper() {
   const g = ctx;
   const wave = MIRA.waveT > 0 ? Math.sin((MIRA.waveT / 0.9) * Math.PI * 3) * 0.35 : 0;
   drawVectorHeroPixelated(g, MIRA.x, MIRA.y, 'checker', {
-    cosmetics: christmasEventOn() ? 'santa_hat' : 'sunhat',
     cosmetic: christmasEventOn() ? 'santa_hat' : 'sunhat',
     level: 2, facing: MIRA.facing,
     bob: Math.sin(MIRA.bob) * (MIRA.moving ? 2.2 : 1.2), moving: MIRA.moving, phase: MIRA.bob,
@@ -11395,17 +11366,19 @@ function buildMiniBase(W, H, sx, sy) {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
-  const base = ['#6fc9dc', '#f2ddb3', '#a4d69a', '#bce5a5', '#eddaad', '#f8ead2'];
-  g.fillStyle = '#6fc9dc';
-  g.fillRect(0, 0, W, H);
-  for (let r = 0; r < ROWS; r++) {
-    for (let c2 = 0; c2 < COLS; c2++) {
-      const i = idx(c2, r);
-      const type = world.type[i];
-      g.fillStyle = base[type] || base[2];
-      g.fillRect(c2 * TILE * sx, r * TILE * sy, TILE * sx + 0.7, TILE * sy + 0.7);
+  const img = g.createImageData(W, H);
+  const data = img.data;
+  const base = [[100, 190, 212], [242, 221, 179], [164, 214, 154], [188, 229, 165], [237, 218, 173], [248, 234, 210]];
+  for (let py = 0; py < H; py++) {
+    const wy = (py + 0.5) / sy;
+    for (let px = 0; px < W; px++) {
+      const wx = (px + 0.5) / sx;
+      const col = base[terrainAtWorld(wx, wy)] || base[0];
+      const off = (py * W + px) * 4;
+      data[off] = col[0]; data[off + 1] = col[1]; data[off + 2] = col[2]; data[off + 3] = 255;
     }
   }
+  g.putImageData(img, 0, 0);
   return c;
 }
 function drawMinimap(force = false) {
@@ -11425,16 +11398,30 @@ function drawMinimap(force = false) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
   g.drawImage(renderCache.miniBase, 0, 0);
-  // only the corruption layer changes as the island is cleaned
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const i = idx(c, r);
-      const cor = world.corrupt[i];
-      if (cor > 0.03) {
-        g.fillStyle = 'rgba(84,58,112,' + (cor * 0.82).toFixed(3) + ')';
-        g.fillRect(c * TILE * sx, r * TILE * sy, TILE * sx + 0.7, TILE * sy + 0.7);
+  // smooth corruption layer clipped to the continuous coastline
+  if (!renderCache.miniCorrupt || renderCache.miniCorrupt.width !== W || renderCache.miniCorrupt.height !== H) {
+    renderCache.miniCorrupt = document.createElement('canvas');
+    renderCache.miniCorrupt.width = W; renderCache.miniCorrupt.height = H;
+  }
+  {
+    const mc = renderCache.miniCorrupt, mg = mc.getContext('2d');
+    const img = mg.createImageData(W, H);
+    const data = img.data;
+    for (let py = 0; py < H; py++) {
+      const wy = (py + 0.5) / sy;
+      for (let px = 0; px < W; px++) {
+        const wx = (px + 0.5) / sx;
+        const ci = Math.floor(wx / TILE), ri = Math.floor(wy / TILE);
+        const cor = (ci >= 0 && ri >= 0 && ci < COLS && ri < ROWS) ? world.corrupt[idx(ci, ri)] : 0;
+        if (cor > 0.03 && coastValue(wx, wy) > 0.008) {
+          const off = (py * W + px) * 4;
+          data[off] = 84; data[off + 1] = 58; data[off + 2] = 112;
+          data[off + 3] = Math.round(clamp(cor * 0.82, 0, 1) * 255);
+        }
       }
     }
+    mg.putImageData(img, 0, 0);
+    g.drawImage(mc, 0, 0);
   }
 
   // plaza
@@ -11552,6 +11539,7 @@ function drawScene() {
     list.push({ y: BENCH.y - 34, draw: drawKindnessWall });
     list.push({ y: BENCH.y + 24, draw: drawBench });
   }
+  if (inView(MIRA_BOAT.x, MIRA_BOAT.y, 180)) list.push({ y: MIRA_BOAT.y + 14, draw: drawMiraBoat });
   if (inView(DOCK.x, DOCK.y, 320)) list.push({ y: DOCK.y, draw: drawDock });
   if (inView(SHOPKEEPER.x, SHOPKEEPER.y, 240)) {
     list.push({ y: SHOPKEEPER.y - 10, draw: drawShopStall });

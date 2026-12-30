@@ -9,7 +9,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 await page.goto(BASE + '/', { waitUntil: 'load' });
 await page.waitForTimeout(500);
 const winter = await page.evaluate(() => ({ ver: VERSION, mode: settings.christmas, on: christmasEventOn(), pillHidden: document.getElementById('eventPill').hidden, toggleCount: document.querySelectorAll('h1.logo').length }));
-if (winter.ver !== '0.12.3') throw new Error('version not 0.12.3: ' + winter.ver);
+if (winter.ver !== '0.12.4') throw new Error('version not 0.12.4: ' + winter.ver);
 if (winter.mode !== 'off' || winter.on || !winter.pillHidden) throw new Error('winter event not off by default: ' + JSON.stringify(winter));
 // UI reference sample checks: rounded card + ad icon markup after popup
 const ui = await page.evaluate(() => {
@@ -59,18 +59,23 @@ const rules = await page.evaluate(() => {
   out.reachBench = near(BENCH.x, BENCH.y);
   out.reachPlaza = near(PLAZA.x, PLAZA.y);
   out.reachMira = MIRA_ROUTE.some((p) => near(p.x, p.y));
-  // rounded terrain triangles: find a land cell with water on N and W and check its corner is transparent
+  // continuous smooth coast: coastal tiles contain both water (transparent) and land pixels
   let rounded = false;
   for (let r = 1; r < ROWS - 1 && !rounded; r++) for (let c = 1; c < COLS - 1 && !rounded; c++) {
-    const i = idx(c, r), t = world.type[i];
-    if (t === T_WATER) continue;
-    if (world.type[idx(c - 1, r)] === T_WATER && world.type[idx(c, r - 1)] === T_WATER) {
-      const cv = roundedTerrainTile(c, r); const g = cv.getContext('2d');
-      const d = g.getImageData(0, 0, 1, 1).data;
-      if (d[3] === 0) rounded = true;
+    const t = world.type[idx(c, r)];
+    let touchesWater = false;
+    for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      if (world.type[idx(c + dc, r + dr)] === T_WATER) { touchesWater = true; break; }
     }
+    if (!touchesWater || t === T_WATER) continue;
+    const cv = smoothTerrainTile(c, r); const g = cv.getContext('2d');
+    const d = g.getImageData(0, 0, 32, 32).data;
+    let clear = 0, opaque = 0, partial = 0;
+    for (let k = 3; k < d.length; k += 4) { if (d[k] === 0) clear++; else if (d[k] === 255) opaque++; else partial++; }
+    if ((partial > 20 && opaque > 100) || (clear > 40 && opaque > 100)) rounded = true;
   }
   out.roundedCoast = rounded;
+  out.miraBoat = pixelLandmarkSprite('miraboat').width > 0 && coastValue(MIRA_BOAT.x, MIRA_BOAT.y) <= 0;
   // popup ad-card markup
   clearPopups(true); spawnAdPopup(null);
   const pop = document.querySelector('.ad-popup');
@@ -84,6 +89,7 @@ if (!rules.dockBlocked || !rules.storeBlocked) throw new Error('dock/store not s
 if (!rules.spawnWalkable || !rules.miraRouteWalkable) throw new Error('walkability broken: ' + JSON.stringify(rules));
 if (!rules.reachSpawn || !rules.reachBench || !rules.reachPlaza || !rules.reachMira) throw new Error('landmark unreachable: ' + JSON.stringify(rules));
 if (!rules.roundedCoast) throw new Error('coast tile corners not rounded');
+if (!rules.miraBoat) throw new Error('Mira boat missing or not in water');
 if (!rules.popupCard) throw new Error('popup card design missing');
 if (errors.length) throw new Error('console errors: ' + errors.slice(0, 3).join(' | '));
 console.log('rules ok', JSON.stringify({ ver: winter.ver, bossClarity: rules.bossClarity, bossChance: rules.bossChance, roundedCoast: rules.roundedCoast, solids: [rules.dockBlocked, rules.storeBlocked], reach: [rules.reachBench, rules.reachPlaza, rules.reachMira] }));

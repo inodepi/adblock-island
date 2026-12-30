@@ -19,7 +19,7 @@ const title = await page.evaluate(() => {
     radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()
   };
 });
-if (title.ver !== '0.12.3') throw new Error('version not 0.12.3: ' + title.ver);
+if (title.ver !== '0.12.4') throw new Error('version not 0.12.4: ' + title.ver);
 if (title.backingW > Math.ceil(title.cssW / 2) + 1 || title.backingH > Math.ceil(title.cssH / 2) + 1) throw new Error('title canvas not pixelated: ' + JSON.stringify(title));
 if (title.img !== 'pixelated') throw new Error('title canvas image-rendering not pixelated: ' + title.img);
 await page.fill('#nameInput', 'PixelTest');
