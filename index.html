@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.12.1). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.12.2). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -1674,6 +1674,144 @@ body.touch .hint-bar{display:none!important}
 .seg-control button.on{background:var(--sun)}
 .slider,.range input{accent-color:var(--rose)}
 .panel-head .ph-icon,.panel-close,.btn,.util-chip,.class-carousel .car-arrow{border-style:solid!important}
+
+/* ============== v0.12.2 warm reference theme + rounder cards ============== */
+:root{
+  --paper:#fff3d2; --paper-2:#f8e5b6; --paper-3:#efd497;
+  --ink:#2b2438; --ink-soft:#554a68; --ink-faint:#8a7d98;
+  --pink:#ffad9e; --rose:#ef6b5b; --mint:#63d3a5; --sea:#4fc3d9; --sea-deep:#2f93a8;
+  --sky:#a3e4ef; --lav:#c9b6f2; --sun:#ffd05c; --coral:#ff8a5c; --leaf:#84cf7b;
+  --danger:#ef5b66; --line:#2b2438; --radius:8px;
+  --shadow:4px 4px 0 #2b2438; --shadow-sm:2px 2px 0 #2b2438;
+}
+html,body{background:#2b3446}
+#titleScreen{background:linear-gradient(180deg,#6fc9dc 0%,#a9e3e6 42%,#f8e3b3 100%)}
+.title-scene{border-bottom:4px solid var(--line);box-shadow:0 4px 0 rgba(43,36,56,.18)}
+h1.logo{color:#ffd05c!important;-webkit-text-stroke:3px #2b2438;text-shadow:4px 4px 0 #ef6b5b,8px 8px 0 #2b2438!important;transform:rotate(-1deg)}
+h1.logo span{color:#5fd8cc!important}
+.logo-kicker{background:#ffd05c!important;color:#2b2438!important}
+.beta-pill{background:#ef6b5b!important;color:#fff8ec!important}
+.beta-pill b{color:#ffe6a0!important}
+.event-pill{background:#c9f2f4!important;border-radius:8px!important}
+.title-hero .tagline{background:#fff3d4;border:2.5px solid var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--line)}
+.title-foot{background:#fff3d4;border:2px solid var(--line);border-radius:10px!important;box-shadow:3px 3px 0 var(--line)}
+/* rounder boxes and cards */
+.welcome-grid .card,.class-carousel,.start-card,.class-feature,.card,.player-card,.wave-card,.cleanse-card,.quest-card,.minimap-card,
+#modalLayer .panel,.cookie-bar,.wave-banner,.toast,.chat-panel,.ach-badge,.find-card,.help-block,.upgrade-row,.note-card,.board-row,
+.board-hint,.board-state,.wave-next,.wv-stat,.wv-reward,.stat-box,.mira-quote,.help-story,.cf-portrait,.car-arrow,.touch-interact{
+  border-radius:10px!important;
+}
+#modalLayer .panel{border-radius:14px!important}
+.cookie-bar{border-radius:14px!important}
+.wave-banner{border-radius:10px!important}
+.btn,.big-btn,.util-chip,.tool-btn,.action-btn,.action-btn.attack,.action-btn.dash,.touch-btn,.cookie-btn,.car-dot,.seg-control,.seg-control button:first-child,.seg-control button:last-child,.status-chip,.tag,.chip,.find-rarity,.car-arrow{
+  border-radius:8px!important;
+}
+#nameInput,.chat-panel #chatForm input,.chat-panel #chatForm button{border-radius:8px!important}
+.bar,.bar>i,.cookie-progress,.cookie-progress i,.cf-stat i,.ring,.ring-inner{border-radius:4px!important}
+.cf-stat i::after{border-radius:0!important}
+.action-btn .key,.cookie-btn kbd,.hint-bar kbd,.title-foot kbd,.help-block kbd{border-radius:4px!important}
+.status-chip,.tag,.chip{border-radius:8px!important}
+/* warm card fills */
+.welcome-grid .card,.player-card,.cleanse-card,.quest-card,.minimap-card,.modal-layer .panel{
+  background:linear-gradient(180deg,#fff4d5 0%,#f5dfaa 100%)!important;
+}
+.wave-card{background:linear-gradient(180deg,#ffe3c0 0%,#f8c98e 100%)!important}
+.player-card::before{background:#63d3a5!important}
+.wave-card::before{background:#ff9b6a!important}
+.picker-label{background:#2b2438!important;color:#ffd05c!important;border-radius:7px!important}
+.panel-head{background:linear-gradient(180deg,#ffdc9c,#f5c87c)!important}
+.panel-head .ph-icon{background:#ffd05c!important;border-radius:9px!important}
+.panel-foot{background:linear-gradient(180deg,#f6dfa8,#eacb8a)!important}
+.class-carousel .card,.start-card{border-width:3px!important}
+.cf-portrait{background:linear-gradient(180deg,#b8e9ef,#8fd5d6)!important}
+.welcome-grid .card{box-shadow:0 0 0 2px var(--line),4px 4px 0 rgba(43,36,56,.28)!important}
+.player-card,.wave-card,.cleanse-card,.quest-card,.minimap-card{box-shadow:0 0 0 1px var(--line),4px 4px 0 rgba(43,36,56,.3)!important}
+/* ad-card look from reference */
+.ad-popup{
+  --ad-head:#3f8ee8; --ad-accent:#ffd05c;
+  width:min(238px,44vw);border:3px solid var(--line)!important;border-radius:14px!important;
+  background:#fff9e8!important;box-shadow:0 0 0 1px var(--line),5px 5px 0 rgba(43,36,56,.32)!important;
+  overflow:visible!important;
+}
+.ad-popup.theme-gold{--ad-head:#e8a52c;--ad-accent:#fff3c7}
+.ad-popup.theme-red{--ad-head:#ef5b66;--ad-accent:#ffe0a8}
+.ad-popup.theme-mint{--ad-head:#2fae8e;--ad-accent:#ffe08a}
+.ad-popup .ad-bar{
+  display:flex;align-items:center;gap:6px;background:var(--ad-head)!important;color:#fffdf4!important;
+  border-bottom:3px solid var(--line)!important;border-radius:10px 10px 0 0!important;padding:6px 9px!important;
+  font-family:var(--ui);font-weight:900;letter-spacing:.08em;
+}
+.ad-popup .ad-dots{display:inline-flex;gap:3px;margin-right:2px}
+.ad-popup .ad-dots i{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--line);background:#fff8ec;display:block}
+.ad-popup .ad-dots i:nth-child(2){background:#ffd05c}
+.ad-popup .ad-dots i:nth-child(3){background:#ef6b5b}
+.ad-popup .ad-time{margin-left:auto;background:rgba(43,36,56,.25);border-radius:6px;padding:1px 5px;font-size:8px}
+.ad-popup .ad-body{padding:10px 11px 12px 46px!important;text-align:left!important;position:relative}
+.ad-popup .ad-icon{
+  position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:9px;border:2.5px solid var(--line);
+  background:var(--ad-accent);color:var(--line);display:grid;place-items:center;font-family:var(--ui);font-weight:900;font-size:15px;
+  box-shadow:2px 2px 0 var(--line);transform:rotate(-4deg);
+}
+.ad-popup .ad-title{font-family:var(--ui);font-weight:900;font-size:13.5px;line-height:1.05;margin:0 0 4px;text-transform:uppercase;color:var(--line);text-shadow:1.5px 1.5px 0 rgba(239,107,91,.45)}
+.ad-popup .ad-sub{font-family:var(--ui);font-weight:700;font-size:9.5px;margin:0}
+.ad-popup .ad-cta{
+  margin-top:8px!important;padding:5px 11px!important;border:2.5px solid var(--line)!important;border-radius:8px!important;
+  background:var(--ad-accent)!important;color:var(--line)!important;box-shadow:2px 2px 0 var(--line)!important;
+  font-family:var(--ui);font-weight:900;text-transform:uppercase;
+}
+.ad-popup .ad-x{
+  top:-9px!important;right:-9px!important;width:32px!important;height:32px!important;border:3px solid var(--line)!important;
+  border-radius:50%!important;background:#ef5b66!important;color:#fff!important;box-shadow:2px 2px 0 var(--line)!important;
+  font-family:var(--ui);font-size:15px!important;
+}
+.ad-popup::before{display:none!important}
+/* cookie bar like reference cookie consent card */
+.cookie-bar{
+  border:3px solid var(--line)!important;border-radius:14px!important;
+  background:linear-gradient(180deg,#fff7e6,#f3dcaa)!important;
+  box-shadow:0 0 0 1px var(--line),4px 4px 0 rgba(43,36,56,.3)!important;
+  padding-left:12px!important;
+}
+.cookie-ico{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2.5px solid var(--line);
+  background:
+    radial-gradient(circle at 32% 34%, #6b4326 0 2.5px, transparent 3px),
+    radial-gradient(circle at 66% 30%, #6b4326 0 2px, transparent 2.5px),
+    radial-gradient(circle at 58% 66%, #6b4326 0 2.5px, transparent 3px),
+    radial-gradient(circle at 30% 68%, #6b4326 0 2px, transparent 2.5px),
+    #e6af63;
+  box-shadow:2px 2px 0 var(--line);display:block;
+}
+.cookie-tag{display:inline-block;background:#ef6b5b;color:#fff8ec;padding:1px 6px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--ui);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:8px;align-self:flex-start}
+.cookie-text{font-family:var(--ui);font-weight:700;color:var(--line);font-size:11px}
+.cookie-timer{border:2px solid var(--line);border-radius:8px;background:#2b2438;color:#ffd05c;font-family:var(--ui);font-weight:900;padding:4px 8px}
+.cookie-btn{border:2.5px solid var(--line)!important;border-radius:9px!important;box-shadow:2px 2px 0 var(--line)!important;font-family:var(--ui);font-weight:900;text-transform:uppercase}
+.cookie-btn.reject{background:linear-gradient(180deg,#c9f5e1,#78dbb2)!important}
+.cookie-btn.accept{background:linear-gradient(180deg,#ffe8a8,#ffd05c)!important}
+.cookie-btn kbd{border:1.5px solid var(--line);border-radius:5px;background:#2b2438;color:#ffd05c}
+.cookie-progress{height:5px;border-radius:99px;background:#2b2438;border:1px solid var(--line);overflow:hidden}
+.cookie-progress i{border-radius:99px;background:linear-gradient(90deg,#ff8a5c,#ef5b5b)}
+/* misc warm accents */
+.ring{background:conic-gradient(var(--mint) calc(var(--p) * 1%), #2c3148 0)!important;border-radius:7px!important}
+.ring-inner{border-radius:4px!important}
+.action-btn,.action-btn.attack,.action-btn.primary,.action-btn.secondary,.action-btn.dash{border-radius:10px!important}
+.actionbar::before{border-radius:6px!important;background:#2b2438!important;color:#ffd05c!important}
+.touch-btn{border-radius:12px!important}
+.tool-btn{border-radius:8px!important}
+.seg-control{border-radius:9px!important;overflow:hidden}
+.seg-control button.on{background:#ffd05c!important}
+.wave-banner{border-color:var(--line)!important;box-shadow:0 0 0 2px var(--line),5px 5px 0 rgba(43,36,56,.28)!important}
+.wb-label{color:#2b2438!important}
+.panel-head h2{color:#2b2438}
+/* compact phone cookie bar keeps the icon inline */
+@media (max-width:560px){
+  .cookie-bar{gap:6px;padding:8px 9px 11px!important}
+  .cookie-ico{width:24px;height:24px;flex-basis:24px}
+  .cookie-main{flex:1 1 calc(100% - 70px)}
+  .ad-popup .ad-icon{left:8px;top:8px;width:22px;height:22px;font-size:13px}
+  .ad-popup .ad-body{padding-left:38px!important}
+}
 </style>
 </head>
 <body>
@@ -1781,6 +1919,7 @@ body.touch .hint-bar{display:none!important}
 
 <div class="popup-layer" id="popupLayer" aria-live="polite"></div>
 <div class="cookie-bar hidden" id="cookieBar" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <span class="cookie-ico" aria-hidden="true"></span>
   <div class="cookie-main">
     <span class="cookie-tag">cookie consent</span>
     <span class="cookie-text">We value your data (and your HP).</span>
@@ -1802,7 +1941,7 @@ body.touch .hint-bar{display:none!important}
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.12.1</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.12.2</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -1978,7 +2117,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.12.1';
+const VERSION = '0.12.2';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -2236,14 +2375,22 @@ const store = {
   remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
 };
 
+const storedSettings = store.get(SETTINGS_KEY, {}) || {};
 const settings = Object.assign({
   music: 0.5, sfx: 0.7, muted: false,
   shake: true, scanlines: true, particles: true,
   numbers: true, names: true, reduceMotion: false, haptics: true, scoreboard: false,
-  christmas: 'auto'
-}, store.get(SETTINGS_KEY, {}) || {});
+  christmas: 'off'
+}, storedSettings);
 settings.scoreboard = !!settings.scoreboard;
-if (!['auto', 'on', 'off'].includes(settings.christmas)) settings.christmas = 'auto';
+if (!['auto', 'on', 'off'].includes(settings.christmas)) settings.christmas = 'off';
+// v0.12.2: seasonal event now defaults off. One-time migration turns old
+// default "auto" saves off, while explicit On stays on and later Auto works.
+if (!storedSettings.xmasDefaultFixed) {
+  if (!['on', 'off'].includes(settings.christmas)) settings.christmas = 'off';
+  settings.xmasDefaultFixed = 1;
+  store.set(SETTINGS_KEY, settings);
+}
 const saveSettings = () => store.set(SETTINGS_KEY, settings);
 
 /* --------------------------- Christmas event ----------------------------- */
@@ -2589,35 +2736,31 @@ const WORLD_W = COLS * TILE, WORLD_H = ROWS * TILE;
 const CX = WORLD_W / 2, CY = WORLD_H / 2;
 const RX = 1280, RY = 880;
 const T_WATER = 0, T_SAND = 1, T_GRASS = 2, T_MEADOW = 3, T_PATH = 4, T_PLAZA = 5;
-const SPAWN = { x: 1600, y: 1915 };
+const SPAWN = { x: 1600, y: 1880 };
 const BENCH = { x: 1600, y: 792, radius: 155 };
 const PLAZA = { x: 1600, y: 900, radius: 250 };
 /* Future-expansion landmarks: the south-shore dock and its shopkeeper. */
 const DOCK = { x: 1725, y: 2005, radius: 175 };
 const SHOPKEEPER = { x: 1468, y: 1968, radius: 150, name: 'Mira' };
+/* Solid footprints for the pier and Mira's store stall. Keep the corridor to
+   the left of the dock open so the shop counter stays reachable. */
+const LANDMARK_SOLIDS = [
+  { kind: 'dock', x: 1600, y: 1922, w: 260, h: 164 },
+  { kind: 'store', x: 1400, y: 1920, w: 134, h: 82 }
+];
 const MIRA_ROUTE = [
-  { x: 1468, y: 1968 }, { x: 1524, y: 1992 }, { x: 1596, y: 1994 },
-  { x: 1668, y: 2003 }, { x: 1720, y: 2012 }
+  { x: 1472, y: 2032 }, { x: 1520, y: 2036 }, { x: 1566, y: 2028 }, { x: 1566, y: 1974 }
 ];
 const MIRA = {
-  x: SHOPKEEPER.x, y: SHOPKEEPER.y, r: 16, facing: Math.PI / 2, bob: 0,
+  x: MIRA_ROUTE[0].x, y: MIRA_ROUTE[0].y, r: 16, facing: Math.PI / 2, bob: 0,
   moving: false, bubble: '', bubbleT: 0, hailCd: 4, greetCd: 6, waitT: 2.2,
-  wp: 1, dir: 1, waveT: 0, talked: false, wasNear: false, byeCd: 0
+  wp: 1, dir: 1, waveT: 0, talked: false, wasNear: false, byeCd: 0, greetedOnce: false
 };
-const BOSS_CLARITY = 0.64;
+const BOSS_CLARITY = 0.33;
 const WIN_CLARITY = 0.70;
-/* One boss can wake per run, with a 33% roll each wave after clarity. At 75%
-   HP a boss splits once into two smaller halves; children cannot split again,
-   so a fight tops out at two bosses. Two live bosses speed up the fight. */
+/* One boss can wake per run: after the island reaches 33% clarity, each new
+   wave gets a 33% roll. The boss stays one enemy and never splits. */
 const BOSS_SPAWN_CHANCE = 0.33;
-const BOSS_TWIN_CAP = 2;
-const BOSS_SPLIT_FRAC = 0.75;
-function bossCanSplit(m) {
-  if (game.bossSplitLocked) return false;
-  if (!m || m.dead || (m.splits || 0) >= 1) return false;
-  if ((m.generation || 0) > 0) return false;
-  return true;
-}
 function bossSpeedMult() {
   return activeBosses().length >= 2 ? 1.25 : 1;
 }
@@ -2659,6 +2802,7 @@ const world = {
 };
 
 function generateWorld() {
+  world.tileCache = new Map();
   const rng = mulberry32(world.seed);
   world.decor = [];
   world.clusters = [];
@@ -2787,10 +2931,15 @@ world.isLand = function (x, y) {
   if (x < 8 || y < 8 || x > WORLD_W - 8 || y > WORLD_H - 8) return false;
   return world.tileAt(x, y) !== T_WATER;
 };
+world.solids = LANDMARK_SOLIDS;
 world.canWalk = function (x, y, radius = 14) {
   const test = [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius]];
   for (const t of test) {
     if (!world.isLand(x + t[0] * 0.8, y + t[1] * 0.8)) return false;
+  }
+  const r = radius * 0.8;
+  for (const s of world.solids) {
+    if (x + r > s.x && x - r < s.x + s.w && y + r > s.y && y - r < s.y + s.h) return false;
   }
   return true;
 };
@@ -3368,6 +3517,21 @@ function initTitleScene() {
     }
     g.fillStyle = PIX_OUT;
     g.fillRect(ix - Math.floor(moundW) - 2, iy, Math.floor(moundW) * 2 + 4, 2);
+    // sweeping foreground beach shoreline (rounded pixel curve)
+    for (let x = 0; x < W; x++) {
+      const u = x / Math.max(1, W - 1);
+      const edge = Math.floor(H * 0.72 + Math.sin(u * Math.PI) * H * 0.10 + u * H * 0.12);
+      if (edge >= H) continue;
+      g.fillStyle = '#f3ddb0'; g.fillRect(x, edge, 1, H - edge);
+      g.fillStyle = '#f8e7bd'; g.fillRect(x, edge + 2, 1, 2);
+      g.fillStyle = '#e0c28a'; g.fillRect(x, edge + 6, 1, 1);
+      if ((x + 2) % 4 === 0) { g.fillStyle = '#fff8ec'; g.fillRect(x, edge - 1, 2, 2); }
+    }
+    for (let i = 0; i < 12; i++) {
+      const rx = Math.round(W * (0.08 + i * 0.075) + Math.sin(i * 1.7) * 9) + Math.sin(t * 0.9 + i) * 4;
+      const ry = Math.floor(H * 0.72 + Math.sin((rx / W) * Math.PI) * H * 0.10 + (rx / W) * H * 0.12) - 3;
+      g.fillStyle = '#fff8ec'; g.fillRect(rx, ry, 5 + (i % 3) * 3, 1);
+    }
     // pixel palms + bench + kettle + ads
     const palm = pixelDecorSprite('palm');
     g.drawImage(palm, Math.round(ix - moundW * 0.62), Math.round(iy - moundH * 0.95 + Math.sin(t * 1.4) * 1), 32, 35);
@@ -3377,16 +3541,57 @@ function initTitleScene() {
     // kettle steam pixels
     g.fillStyle = '#fff8ec';
     for (let i = 0; i < 4; i++) g.fillRect(Math.round(ix + 18 + Math.sin(t * 2 + i * 0.8) * 3), Math.round(iy - moundH * 0.82 - i * 3), 2, 2);
-    // floating ad cards tumbling toward the sea
-    const cards = [[W * 0.36, H * 0.44], [W * 0.46, H * 0.32], [W * 0.62, H * 0.40], [W * 0.23, H * 0.48]];
+    // foreground framing palms and rounded rocks from the reference composition
+    g.drawImage(pixelDecorSprite('palm', 1, 0), Math.round(W * 0.865), Math.round(H * 0.18 + Math.sin(t * 1.1 + 0.4) * 1), Math.round(W * 0.13), Math.round(H * 0.55));
+    g.drawImage(pixelDecorSprite('palm', 0, 0), Math.round(-W * 0.02), Math.round(H * 0.2 + Math.sin(t * 1.3 + 1.2) * 1), Math.round(W * 0.105), Math.round(H * 0.5));
+    const rock = pixelDecorSprite('rock', 0, 0);
+    g.drawImage(rock, Math.round(W * 0.30), Math.round(H * 0.78), 22, 18);
+    g.drawImage(rock, Math.round(W * 0.73), Math.round(H * 0.81), 18, 15);
+    // straw-hat sweeper hero with broom (reference-inspired pixel figure)
+    const hx = Math.round(W * 0.55 + Math.sin(t * 0.7) * 1), hy = Math.round(H * 0.91) + Math.round(Math.sin(t * 2.4) * 1);
+    g.fillStyle = 'rgba(43,36,56,0.18)'; g.fillRect(hx - 8, hy + 1, 18, 2);
+    // broom
+    g.fillStyle = '#8a5a34'; g.fillRect(hx + 6, hy - 8, 2, 12); g.fillRect(hx + 8, hy + 2, 7, 1);
+    g.fillStyle = '#e8b45a'; g.fillRect(hx + 13, hy + 1, 5, 4); g.fillStyle = '#ffd166'; g.fillRect(hx + 15, hy + 2, 3, 2);
+    // boots + overalls
+    g.fillStyle = PIX_OUT; g.fillRect(hx - 5, hy - 3, 4, 5); g.fillRect(hx + 1, hy - 3, 4, 5);
+    g.fillStyle = '#3f6fb5'; g.fillRect(hx - 4, hy - 6, 4, 4); g.fillRect(hx + 1, hy - 6, 4, 4);
+    g.fillStyle = '#8a5a34'; g.fillRect(hx - 5, hy - 1, 4, 2); g.fillRect(hx + 1, hy - 1, 4, 2);
+    // cream shirt + red scarf
+    g.fillStyle = '#fff3d2'; g.fillRect(hx - 6, hy - 14, 12, 9); g.fillStyle = PIX_OUT; g.fillRect(hx - 6, hy - 14, 12, 1); g.fillRect(hx - 6, hy - 6, 12, 1);
+    g.fillStyle = '#ef5b66'; g.fillRect(hx - 6, hy - 15, 12, 2); g.fillRect(hx + 4, hy - 15, 2, 5);
+    g.fillStyle = '#3f6fb5'; g.fillRect(hx - 4, hy - 11, 8, 4); g.fillStyle = '#ffd166'; g.fillRect(hx - 1, hy - 10, 2, 2);
+    // arms
+    g.fillStyle = '#f5cfa6'; g.fillRect(hx - 9, hy - 12, 3, 4); g.fillRect(hx + 6, hy - 12, 4, 3);
+    // head
+    g.fillStyle = PIX_OUT; g.fillRect(hx - 5, hy - 22, 10, 8); g.fillStyle = '#f5cfa6'; g.fillRect(hx - 4, hy - 21, 8, 6);
+    g.fillStyle = '#6b4326'; g.fillRect(hx - 4, hy - 22, 8, 2); g.fillStyle = PIX_OUT; g.fillRect(hx - 3, hy - 18, 1, 2); g.fillRect(hx + 2, hy - 18, 1, 2);
+    // straw hat
+    g.fillStyle = '#ffd05c'; g.fillRect(hx - 8, hy - 25, 16, 2); g.fillRect(hx - 5, hy - 28, 10, 3);
+    g.fillStyle = '#e0a93e'; g.fillRect(hx - 5, hy - 25, 10, 1); g.fillStyle = '#ef6b5b'; g.fillRect(hx - 4, hy - 26, 8, 1);
+    // sweeping dust pixels
+    for (let i = 0; i < 5; i++) {
+      const dx = hx + 16 + ((i * 5 + Math.floor(t * 8)) % 14), dy = hy + 2 + (i % 2) * 2;
+      g.fillStyle = i % 2 ? '#fff8ec' : '#ffd166'; g.fillRect(dx, dy, 2, 2);
+    }
+    // floating ad cards with colored headers + mini icons
+    const cardCols = ['#3f8ee8', '#e8a52c', '#ef5b66', '#2fae8e'];
+    const cardIcons = ['!', '★', '!', '?'];
+    const cards = [[W * 0.62, H * 0.52], [W * 0.68, H * 0.36], [W * 0.79, H * 0.58], [W * 0.38, H * 0.40]];
     cards.forEach(([cx, cy], i) => {
-      const fx = Math.round(cx + Math.sin(t * 0.9 + i * 1.7) * 5);
-      const fy = Math.round(cy + Math.cos(t * 0.7 + i) * 4 + (xmas ? 0 : 0));
-      g.fillStyle = PIX_OUT; g.fillRect(fx - 8, fy - 6, 16, 12);
-      g.fillStyle = '#fffdf4'; g.fillRect(fx - 7, fy - 5, 14, 10);
-      g.fillStyle = '#ff7d9c'; g.fillRect(fx - 6, fy - 4, 12, 3);
-      g.fillStyle = '#5d9cff'; g.fillRect(fx - 6, fy + 1, 8, 2);
-      g.fillStyle = PIX_OUT; g.fillRect(fx + 3, fy - 4, 2, 2);
+      const fx = Math.round(cx + Math.sin(t * 0.9 + i * 1.7) * 4);
+      const fy = Math.round(cy + Math.cos(t * 0.7 + i) * 4);
+      const cw = 20, ch = 15;
+      g.fillStyle = 'rgba(43,36,56,0.18)'; g.fillRect(fx - cw / 2 + 1, fy - ch / 2 + 2, cw + 1, ch + 1);
+      g.fillStyle = PIX_OUT; g.fillRect(fx - cw / 2 - 1, fy - ch / 2 - 1, cw + 2, ch + 2);
+      g.fillStyle = '#fff8e8'; g.fillRect(fx - cw / 2, fy - ch / 2, cw, ch);
+      g.fillStyle = cardCols[i]; g.fillRect(fx - cw / 2, fy - ch / 2, cw, 4);
+      g.fillStyle = '#fff8ec'; g.fillRect(fx - cw / 2 + 2, fy - ch / 2 + 1, 2, 2);
+      g.fillStyle = PIX_OUT; g.fillRect(fx - cw / 2 + 5, fy - ch / 2 + 2, 6, 1);
+      g.fillStyle = '#ef5b66'; g.fillRect(fx + cw / 2 - 3, fy - ch / 2 - 2, 4, 4); g.fillStyle = '#fff8ec'; g.fillRect(fx + cw / 2 - 2, fy - ch / 2 - 1, 2, 2);
+      g.fillStyle = i === 0 ? '#ffd166' : '#cfe3f7'; g.fillRect(fx - cw / 2 + 2, fy - ch / 2 + 6, 8, 5);
+      g.fillStyle = PIX_OUT; g.fillRect(fx - cw / 2 + 4, fy - ch / 2 + 7, 4, 3);
+      g.fillStyle = cardCols[i]; g.fillRect(fx - cw / 2 + 12, fy - ch / 2 + 7, 6, 2); g.fillRect(fx - cw / 2 + 12, fy - ch / 2 + 10, 4, 2);
     });
     if (xmas) {
       // snow cap on the island
@@ -4286,7 +4491,7 @@ function buildHelpPanel() {
     <div class="help-grid">
       <div class="help-block">
         <h4>Your gentle plan</h4>
-        <p>Walk over to the purple static and <b>bonk it</b>. Cleansing tiles earns Joy and clarity. When the island is 64% clear, something big wakes up at the plaza. You do not have to do it alone: two companions are already here, and they fight, cleanse and chat.</p>
+        <p>Walk over to the purple static and <b>bonk it</b>. Cleansing tiles earns Joy and clarity. The island starts over the 33% wake-up threshold; from wave 2 each new wave has a 33% chance to wake The Algorithm at the plaza. You do not have to do it alone: two companions are already here, and they fight, cleanse and chat.</p>
       </div>
       <div class="help-block">
         <h4>${c.name} · ${c.role}</h4>
@@ -4850,7 +5055,6 @@ function startGame() {
   // Medals, items and lifetime bests carry over; run progress does not.
   monsters.length = 0;
   game.boss = null;
-  game.bossSplitLocked = false;
   resizeCanvas();
   game.waveStory = null;
   game.waveReward = null;
@@ -4945,9 +5149,10 @@ function updateMira(dt) {
   const bossBusy = activeBosses().length > 0;
   if (near && !MIRA.wasNear) {
     MIRA.waveT = 0.9;
-    if (MIRA.greetCd <= 0) {
+    if (MIRA.greetCd <= 0 || !MIRA.greetedOnce) {
       miraSay(pick(christmasEventOn() ? MIRA_XMAS_GREET : ['Hi love!', 'Oh, hello! Come see the counter.', 'Mira, at your service.', 'You look like you could use a little joy.']), 3.4);
       MIRA.greetCd = 7;
+      MIRA.greetedOnce = true;
     }
   }
   if (!near && MIRA.wasNear && MIRA.byeCd <= 0) {
@@ -4960,8 +5165,9 @@ function updateMira(dt) {
     MIRA.hailCd = 14;
   }
   MIRA.wasNear = near;
-  if (bossBusy && !near && dist(MIRA.x, MIRA.y, SHOPKEEPER.x, SHOPKEEPER.y) > 10) {
-    const ha = angleTo(MIRA.x, MIRA.y, SHOPKEEPER.x, SHOPKEEPER.y);
+  const miraHome = MIRA_ROUTE[0];
+  if (bossBusy && !near && dist(MIRA.x, MIRA.y, miraHome.x, miraHome.y) > 10) {
+    const ha = angleTo(MIRA.x, MIRA.y, miraHome.x, miraHome.y);
     const hs = 62 * dt;
     const hx = MIRA.x + Math.cos(ha) * hs, hy = MIRA.y + Math.sin(ha) * hs;
     if (world.canWalk(hx, hy, 14)) { MIRA.x = hx; MIRA.y = hy; MIRA.moving = true; MIRA.facing = ha; }
@@ -6027,14 +6233,16 @@ function spawnAdPopup(monster) {
     if (ok) break;
   }
   const el = document.createElement('div');
-  el.className = 'ad-popup';
+  el.className = 'ad-popup theme-' + pick(['blue', 'gold', 'red', 'mint']);
   const xmasAd = christmasEventOn();
   const title = pick(xmasAd ? AD_TITLES_XMAS : AD_TITLES), sub = pick(xmasAd ? AD_SUBS_XMAS : AD_SUBS);
+  const adIcon = pick(['!', '★', '?', '♥', '%']);
   el.style.left = Math.round(x) + 'px';
   el.style.top = Math.round(y) + 'px';
   el.innerHTML = `
-    <div class="ad-bar"><span>SPONSORED · AD</span><span class="ad-time">6s</span></div>
+    <div class="ad-bar"><span class="ad-dots"><i></i><i></i><i></i></span><span>SPONSORED · AD</span><span class="ad-time">6s</span></div>
     <div class="ad-body">
+      <span class="ad-icon" aria-hidden="true">${adIcon}</span>
       <p class="ad-title">${title}</p>
       <p class="ad-sub">${sub}</p>
       <button type="button" class="ad-cta">CLICK HERE →</button>
@@ -6406,11 +6614,13 @@ function drawPixelLabel(g, text, x, y, fg = '#fff8ec', bg = '#20243a') {
   g.save();
   g.font = '900 10px ui-monospace, monospace';
   g.textAlign = 'center';
-  const tw = Math.ceil(g.measureText(text).width) + 12;
-  const rx = Math.round(x - tw / 2), ry = Math.round(y) - 12;
-  g.fillStyle = PIX_OUT; g.fillRect(rx - 2, ry - 2, tw + 4, 18);
-  g.fillStyle = bg; g.fillRect(rx, ry, tw, 14);
-  g.fillStyle = fg; g.fillText(text, Math.round(x), Math.round(y));
+  const tw = Math.ceil(g.measureText(text).width) + 18;
+  const rx = Math.round(x - tw / 2), ry = Math.round(y) - 14, h = 20;
+  g.fillStyle = 'rgba(42,36,56,0.32)'; rr(g, rx - 1, ry + 1, tw + 4, h + 4, 7); g.fill();
+  g.fillStyle = PIX_OUT; rr(g, rx - 2, ry - 2, tw + 4, h + 4, 8); g.fill();
+  g.fillStyle = bg; rr(g, rx, ry, tw, h, 6); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(rx + 4, ry + 2, tw - 8, 2);
+  g.fillStyle = fg; g.fillText(text, Math.round(x), Math.round(y) + 2);
   g.restore();
 }
 function drawAdEventLabels() {
@@ -6422,12 +6632,12 @@ function drawAdEventLabels() {
     const sec = Math.max(0, Math.ceil(e.life));
     if (e.kind === 'sale') {
       const p = worldToScreen(e.x, e.y - 46);
-      drawPixelLabel(g, 'FLASH SALE ' + sec + 's', p.x, p.y, urgent ? '#ffd0dc' : '#ffe39a', urgent ? '#8b2342' : '#20243a');
+      drawPixelLabel(g, '! FLASH SALE ' + sec + 's', p.x, p.y, urgent ? '#fff8ec' : '#3a2512', urgent ? '#e8556d' : '#ffd166');
     } else if (e.kind === 'billboard') {
       const p = worldToScreen(e.x, e.y - 48);
-      drawPixelLabel(g, 'AD ' + sec + 's', p.x, p.y, urgent ? '#ffd0dc' : '#dff6ff', urgent ? '#8b2342' : '#20243a');
+      drawPixelLabel(g, '▶ AD ' + sec + 's', p.x, p.y, '#fff8ec', urgent ? '#e8556d' : '#3f8ee8');
       const s = worldToScreen(e.skipX, e.skipY + 46);
-      drawPixelLabel(g, e.skipT > 0 ? 'HOLD' : 'SKIP', s.x, s.y, '#a9e8c9', '#20243a');
+      drawPixelLabel(g, e.skipT > 0 ? 'HOLD' : '★ SKIP', s.x, s.y, '#1d4a3b', '#7be0a8');
     }
   }
 }
@@ -7180,9 +7390,6 @@ function activeBosses() {
 function refreshBossRef() {
   const bosses = activeBosses();
   game.boss = bosses[0] || null;
-  // once two feeds are live, stop splitting for the rest of this fight:
-  // the player can then kill the remaining bosses one at a time.
-  if (bosses.length >= BOSS_TWIN_CAP) game.bossSplitLocked = true;
   // entering or leaving a boss fight changes the render resolution cap
   resizeCanvas();
 }
@@ -7196,7 +7403,7 @@ function createBoss(x, y, opts = {}) {
   const scale = clamp(opts.scale || 1, 0.62, 1);
   const m = {
     id: 'boss', type: 'algorithm', isBoss: true, x, y, r: Math.round(64 * scale),
-    scale, generation: opts.generation || 0,
+    scale,
     hp, maxHp: hp, speed: 34, dmg: 22, xp: 320, joy: 220,
     color: def.color, dark: def.dark, name: def.name, spawnT: 0,
     facing: Math.PI / 2, bob: 0, vx: 0, vy: 0, knockX: 0, knockY: 0,
@@ -7208,44 +7415,9 @@ function createBoss(x, y, opts = {}) {
   monsters.push(m);
   return m;
 }
-function spawnBossTwin(parent) {
-  if (!bossCanSplit(parent)) return null;
-  if (activeBosses().length >= BOSS_TWIN_CAP) return null;
-  // The parent is consumed by the split: 1 boss becomes two smaller ones.
-  // Children cannot split again, so the ladder stops at two.
-  parent.splits = (parent.splits || 0) + 1;
-  parent.dead = true;
-  parent.deathT = 0;
-  const room = Math.max(0, BOSS_TWIN_CAP - activeBosses().length);
-  const count = Math.min(2, room);
-  const childScale = Math.max(0.62, (parent.scale || 1) * 0.82);
-  const baseAngle = rand(TAU);
-  let first = null;
-  for (let i = 0; i < count; i++) {
-    const a = baseAngle + i * Math.PI + rand(0.45, -0.45);
-    const r = rand(200, 120);
-    const x = clamp(parent.x + Math.cos(a) * r, 90, WORLD_W - 90);
-    const y = clamp(parent.y + Math.sin(a) * r, 90, WORLD_H - 90);
-    const twin = createBoss(x, y, {
-      hp: Math.round(parent.maxHp * 0.65),
-      scale: childScale,
-      generation: (parent.generation || 0) + 1
-    });
-    if (!first) first = twin;
-  }
-  burst(parent.x, parent.y, [PAL.corruptHot, PAL.lav, '#fff'], 22, { speed: 180, life: 1.1, size: 4 });
-  ringFx(parent.x, parent.y, 30, 220, PAL.corruptHot, 0.8, 8);
-  refreshBossRef();
-  floatingText(parent.x, parent.y - parent.r - 56, 'THE FEED SPLITS', PAL.corruptHot, 16, 1.5, { weight: 900 });
-  toast('The Algorithm split in two. Both halves are faster.', 'warn', '!');
-  audio.sfx('boss');
-  screenShake(10, 0.5);
-  return first;
-}
 function spawnBoss(silent = false) {
   if (game.bossSpawned || game.bossDefeated) return;
   game.bossSpawned = true;
-  game.bossSplitLocked = false;
   save.bossSpawned = true;
   const first = createBoss(PLAZA.x, PLAZA.y - 20);
   game.boss = first;
@@ -7329,10 +7501,6 @@ function updateBoss(m, dt) {
   if (td < m.r + player.r + 10) contactAttack(m, player, dt, 1);
   // summon aid at health thresholds
   const frac = m.hp / m.maxHp;
-  if (frac <= BOSS_SPLIT_FRAC && bossCanSplit(m)) {
-    const twin = spawnBossTwin(m);
-    if (twin) return;
-  }
   if (m.summonStage === 0 && frac < 0.7) {
     m.summonStage = 1;
     summonBossAdds(m, randInt(1, 3));
@@ -7392,7 +7560,6 @@ function bossDefeated(m) {
   }
   game.bossDefeated = true;
   game.boss = null;
-  game.bossSplitLocked = false;
   save.bossDefeated = true;
   grantAchievement('algorithm_unplugged');
   audio.setIntense(false);
@@ -7455,9 +7622,10 @@ function winGame() {
 function checkProgress() {
   if (game.state !== 'playing') return;
   if (game.bossDefeated && !game.won && world.cleansePercent() >= WIN_CLARITY) winGame();
-  else if (!game.bossSpawned && !game.bossDefeated && world.cleansePercent() >= BOSS_CLARITY && game.bossRollWave !== game.wave) {
-    // One boss per run, but each wave after the clarity milestone gets a 33%
-    // roll. A failed roll tries again when the next wave starts.
+  else if (!game.bossSpawned && !game.bossDefeated && game.wave >= 2 && world.cleansePercent() >= BOSS_CLARITY && game.bossRollWave !== game.wave) {
+    // One boss per run. Wave 1 stays a calm warm-up; from wave 2 each wave
+    // gets a 33% roll once the island is at least 33% clear. A failed roll
+    // tries again when the next wave starts.
     game.bossRollWave = game.wave;
     if (chance(BOSS_SPAWN_CHANCE)) spawnBoss();
     else chatAdd('', 'The Algorithm skipped this wave. The plaza stays quiet.', 'system');
@@ -8469,19 +8637,68 @@ function pixelTileSprite(type, variant) {
     P(9, 23, 3, 1, '#fff4d8'); P(22, 5, 2, 1, '#fff4d8');
     if (variant === 2) { P(12, 14, 2, 2, '#ffd0dc'); P(13, 15, 1, 1, '#fff8ec'); }
   } else if (type === T_PATH) {
-    // packed-earth slab edges
-    P(0, 0, 32, 1, dark); P(0, 31, 32, 1, dark); P(0, 0, 1, 32, dark); P(31, 0, 1, 32, dark);
-    P(2, 2, 28, 1, light); P(2, 2, 1, 28, light);
-    for (let i = 0; i < 3; i++) { const sx = 4 + i * 10 + (variant % 2) * 3; P(sx, 10 + (i % 2) * 9, 4, 2, acc); P(sx + 1, 9 + (i % 2) * 9, 2, 1, light); }
-    P(6, 24, 5, 1, dark); P(20, 16, 4, 1, dark);
+    // seamless packed-earth texture (no tile borders; corners are rounded per-cell)
+    for (let i = 0; i < 4; i++) {
+      const sx = (i * 9 + variant * 5 + 3) % 26 + 2, sy = (i * 7 + variant * 3 + 4) % 24 + 3;
+      P(sx, sy, 4, 2, acc); P(sx + 1, sy - 1, 2, 1, light);
+    }
+    P(7, 25, 5, 1, dark); P(19, 13, 4, 1, dark); P(22, 26, 3, 1, dark);
   } else if (type === T_PLAZA) {
-    // castle-town brick floor
-    P(0, 15, 32, 1, dark); P(0, 31, 32, 1, dark); P(15, 0, 1, 16, dark); P(0, 16, 1, 16, dark); P(31, 0, 1, 16, dark);
+    // subtle rounded-stone mosaic (soft seams, no heavy grid)
+    const seam = '#d9c39b';
+    P(0, 15, 32, 1, seam); P(15, 0, 1, 16, seam); P(31, 0, 1, 16, seam);
     P(1, 1, 13, 1, light); P(17, 1, 13, 1, light); P(2, 17, 12, 1, light); P(18, 17, 12, 1, light);
     P(4, 5, 3, 1, acc); P(22, 8, 2, 1, acc); P(6, 21, 4, 1, acc); P(24, 26, 3, 1, acc);
     if (variant === 1) { P(8, 8, 2, 2, '#ffd0dc'); P(9, 9, 1, 1, '#fff8ec'); }
   }
   pixelTileCache[key] = cv;
+  return cv;
+}
+
+function terrainClass(t) {
+  if (t === T_WATER) return 0;
+  if (t === T_SAND) return 1;
+  if (t === T_PATH) return 3;
+  if (t === T_PLAZA) return 4;
+  return 2;
+}
+function roundedTerrainTile(c, r) {
+  if (!world.tileCache) world.tileCache = new Map();
+  const key = c + ',' + r;
+  const hit = world.tileCache.get(key);
+  if (hit) return hit;
+  const i = idx(c, r);
+  const t = world.type[i];
+  const cls = terrainClass(t);
+  const cv = makePixelCanvas(32, 32);
+  const g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.drawImage(pixelTileSprite(t, world.variant[i] % 4), 0, 0);
+  const getT = (dc, dr) => {
+    const nc = c + dc, nr = r + dr;
+    if (nc < 0 || nr < 0 || nc >= COLS || nr >= ROWS) return T_WATER;
+    return world.type[idx(nc, nr)];
+  };
+  const nT = getT(0, -1), eT = getT(1, 0), sT = getT(0, 1), wT = getT(-1, 0);
+  const R = 11;
+  const corners = [
+    { sx: 0, sy: 0, a: nT, b: wT }, { sx: 1, sy: 0, a: nT, b: eT },
+    { sx: 0, sy: 1, a: sT, b: wT }, { sx: 1, sy: 1, a: sT, b: eT }
+  ];
+  for (const cor of corners) {
+    const ca = terrainClass(cor.a), cb = terrainClass(cor.b);
+    if (ca === cls || cb === cls || ca !== cb) continue;
+    const patch = pixelTileSprite(cor.a, world.variant[i] % 4);
+    for (let dy = 0; dy < R; dy++) {
+      const cut = Math.floor(R - Math.sqrt(Math.max(0, R * R - (R - dy) * (R - dy))));
+      for (let dx = 0; dx < cut; dx++) {
+        const px = cor.sx ? 31 - dx : dx, py = cor.sy ? 31 - dy : dy;
+        if (ca === 0) g.clearRect(px, py, 1, 1);
+        else g.drawImage(patch, px, py, 1, 1, px, py, 1, 1);
+      }
+    }
+  }
+  world.tileCache.set(key, cv);
   return cv;
 }
 
@@ -8505,19 +8722,20 @@ function drawTiles() {
           (c > 1 && world.type[i - 2] !== T_WATER) || (c < COLS - 2 && world.type[i + 2] !== T_WATER) ||
           (r > 1 && world.type[i - COLS * 2] !== T_WATER) || (r < ROWS - 2 && world.type[i + COLS * 2] !== T_WATER);
         if (near) {
-          g.fillStyle = 'rgba(150,224,236,0.32)';
+          g.fillStyle = 'rgba(150,224,236,0.18)';
           g.fillRect(x, y, TILE + 1, TILE + 1);
-          // pixel foam where a neighbouring cell is land
-          g.fillStyle = '#d7f8f8';
-          const phase = Math.sin(t * 1.4 + c + r) > 0 ? 0 : 4;
-          if (c > 0 && world.type[i - 1] !== T_WATER) { for (let yy = phase; yy < TILE; yy += 16) g.fillRect(x + 4, y + yy, 6, 8); }
-          if (c < COLS - 1 && world.type[i + 1] !== T_WATER) { for (let yy = 8 - phase; yy < TILE; yy += 16) g.fillRect(x + TILE - 10, y + yy, 6, 8); }
-          if (r > 0 && world.type[i - COLS] !== T_WATER) { for (let xx = phase; xx < TILE; xx += 16) g.fillRect(x + xx, y + 4, 8, 6); }
-          if (r < ROWS - 1 && world.type[i + COLS] !== T_WATER) { for (let xx = 8 - phase; xx < TILE; xx += 16) g.fillRect(x + xx, y + TILE - 10, 8, 6); }
+          // curved pixel foam dashes along the rounded shore
+          g.fillStyle = 'rgba(215,248,248,0.9)';
+          const phase = Math.sin(t * 1.4 + c + r) > 0 ? 0 : 6;
+          const dash = (dx, dy, w, h) => { g.fillRect(x + dx, y + dy, w, h); g.fillRect(x + dx - 4, y + dy + (h > 4 ? 2 : 0), 4, 3); };
+          if (c > 0 && world.type[i - 1] !== T_WATER) { for (let yy = phase; yy < TILE - 8; yy += 20) dash(8, yy, 6, 8); }
+          if (c < COLS - 1 && world.type[i + 1] !== T_WATER) { for (let yy = 10 - phase; yy < TILE - 8; yy += 20) { g.fillRect(x + TILE - 14, y + yy, 6, 8); g.fillRect(x + TILE - 10, y + yy + 2, 4, 3); } }
+          if (r > 0 && world.type[i - COLS] !== T_WATER) { for (let xx = phase; xx < TILE - 8; xx += 20) { g.fillRect(x + xx, y + 8, 8, 6); g.fillRect(x + xx + 2, y + 4, 3, 4); } }
+          if (r < ROWS - 1 && world.type[i + COLS] !== T_WATER) { for (let xx = 10 - phase; xx < TILE - 8; xx += 20) { g.fillRect(x + xx, y + TILE - 14, 8, 6); g.fillRect(x + xx + 2, y + TILE - 10, 3, 4); } }
         }
         continue;
       }
-      const spr = pixelTileSprite(type, world.variant[i] % 4);
+      const spr = roundedTerrainTile(c, r);
       g.drawImage(spr, x, y, TILE + 1, TILE + 1);
       if (xmas) {
         const sh = hash2(c * 7 + 1, r * 5 + 2);
@@ -8542,11 +8760,38 @@ function drawTiles() {
       // corruption overlay (pixel glitch + tiny banner ads)
       const cor = world.corrupt[i];
       if (cor > 0.02) {
-        const alpha = clamp(0.24 + cor * 0.68, 0, 0.92);
+        const alpha = clamp(0.10 + cor * 0.34, 0, 0.46);
+        const fillCol = cor > 0.72 ? '#4f376a' : cor > 0.38 ? '#62487e' : '#77608b';
+        const nW = c > 0 && world.type[i - 1] === T_WATER;
+        const nE = c < COLS - 1 && world.type[i + 1] === T_WATER;
+        const nN = r > 0 && world.type[i - COLS] === T_WATER;
+        const nS = r < ROWS - 1 && world.type[i + COLS] === T_WATER;
+        const R = 11;
+        const cutBlock = (bx, by) => {
+          const tx = bx / 2, ty = by / 2;
+          if (nN && nW && tx < R && ty < R && (tx - R) * (tx - R) + (ty - R) * (ty - R) > R * R) return true;
+          if (nN && nE && tx > 32 - R && ty < R && (tx - (32 - R)) * (tx - (32 - R)) + (ty - R) * (ty - R) > R * R) return true;
+          if (nS && nW && tx < R && ty > 32 - R && (tx - R) * (tx - R) + (ty - (32 - R)) * (ty - (32 - R)) > R * R) return true;
+          if (nS && nE && tx > 32 - R && ty > 32 - R && (tx - (32 - R)) * (tx - (32 - R)) + (ty - (32 - R)) * (ty - (32 - R)) > R * R) return true;
+          return false;
+        };
         g.globalAlpha = alpha;
-        g.fillStyle = cor > 0.72 ? '#523a6e' : cor > 0.38 ? '#654a83' : '#7a638f';
-        g.fillRect(x, y, TILE + 1, TILE + 1);
-        g.globalAlpha = alpha * 0.85;
+        g.fillStyle = fillCol;
+        for (let by = 0; by < TILE; by += 8) {
+          for (let bx = 0; bx < TILE; bx += 8) {
+            const hv = hash2(c * 41 + bx, r * 37 + by + (world.variant[i] % 7));
+            if (hv < 0.24 + cor * 0.5 && !cutBlock(bx, by)) g.fillRect(x + bx, y + by, 8, 8);
+          }
+        }
+        g.globalAlpha = alpha * 0.8;
+        g.fillStyle = '#3c2a55';
+        for (let by = 0; by < TILE; by += 8) {
+          for (let bx = 0; bx < TILE; bx += 8) {
+            const hv = hash2(c * 17 + bx * 3, r * 23 + by * 3);
+            if (hv < cor * 0.22 && !cutBlock(bx, by)) g.fillRect(x + bx + 2, y + by + 2, 4, 4);
+          }
+        }
+        g.globalAlpha = alpha * 0.95;
         g.fillStyle = '#ff5c8a';
         for (let k = 0; k < 3; k++) {
           const hv = hash2(c * 3 + k * 5, r * 7 + k);

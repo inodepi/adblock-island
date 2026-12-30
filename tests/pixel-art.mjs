@@ -19,7 +19,7 @@ const title = await page.evaluate(() => {
     radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()
   };
 });
-if (title.ver !== '0.12.1') throw new Error('version not 0.12.1: ' + title.ver);
+if (title.ver !== '0.12.2') throw new Error('version not 0.12.2: ' + title.ver);
 if (title.backingW > Math.ceil(title.cssW / 2) + 1 || title.backingH > Math.ceil(title.cssH / 2) + 1) throw new Error('title canvas not pixelated: ' + JSON.stringify(title));
 if (title.img !== 'pixelated') throw new Error('title canvas image-rendering not pixelated: ' + title.img);
 await page.fill('#nameInput', 'PixelTest');
@@ -71,7 +71,7 @@ if (info.tiles.some((w) => w !== 32)) throw new Error('tile sprites bad: ' + JSO
 if (!/PLAYER/i.test(info.playerTab) || !/ENCOUNTER/i.test(info.waveTab)) throw new Error('battle tabs missing: ' + info.playerTab + '/' + info.waveTab);
 if (info.actionDisplay !== 'grid' || info.names.length !== 4) throw new Error('battle move grid missing: ' + JSON.stringify([info.actionDisplay, info.names]));
 if (info.touchDisplay !== 'none') throw new Error('desktop move grid not hidden on touch: ' + info.touchDisplay);
-if (parseFloat(info.border) > 4) throw new Error('battle box radius too round: ' + info.border);
+if (parseFloat(info.border) > 14) throw new Error('battle box radius too round: ' + info.border);
 if (errors.length) throw new Error('console errors: ' + errors.slice(0, 3).join(' | '));
 console.log('pixel-art ok', JSON.stringify({ ver: title.ver, decor: info.decor.length, landmarks: info.landmarks.length, monsters: info.mons.length, ads: info.ads.length, tiles: info.tiles.length, moves: info.names }));
 await browser.close();

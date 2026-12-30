@@ -41,6 +41,24 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.12.2 — Rounder island, warm UI & boss rules (2026-12-30)
+
+A visual/rules pass shaped by the beach reference: rounder island corners, warmer rounded UI cards, ad-card popups, winter-off default, a single 33% boss and solid dock/store.
+
+### Visual pass
+- **Rounder island:** terrain tiles now use neighbour-aware rounded corners/edges for grass, meadow, sand, path, plaza and coast; path/plaza tile borders removed for a seamless, curved grid; coast corner cut-outs reveal ocean/foam; water foam dashes are curved; static/corruption is a dithered pixel overlay that respects rounded coast corners instead of solid purple squares.
+- **Warm palette & rounder cards:** sand/cream/teal/gold palette, rounded pixel cards, panels, buttons, chips, bars, action buttons and touch controls.
+- **Ad-card UI:** pop-up windows now use reference-style colored title bars with window dots, icon badges, rounded corners/CTA and a round red close button; Cookie Consent gets a cookie icon badge and warmer card; Flash Sale/Billboard timer tags are rounded colored pills with icons.
+- **Title/menu:** foreground sweeping beach curve, framing foreground palms, rounded rocks, a straw-hat sweeper hero with broom/dust, colored floating ad cards and a chunky gold/teal logo treatment.
+
+### Rules & world
+- **Winter event default off:** `christmas` defaults to Off; stored `auto` saves migrate to Off once (explicit On stays On; Auto can be re-selected). Settings On/Off/Auto toggle stays.
+- **Boss:** `BOSS_CLARITY` lowered from 64% to **33%**; `BOSS_SPAWN_CHANCE` remains **33%** per eligible wave from wave 2 on; the **75% HP split** and twin spawn are removed — one boss, no halves.
+- **Solid dock & store:** collision rectangles for the dock pier and Mira's stall block walking through them; spawn shifts slightly north to stay clear, Mira's route moves to the front/corridor of the stall, and spawn/bench/plaza/Mira remain reachable.
+- **Tests & docs:** new `tests/rules.mjs` covers winter default/migration, boss constants/no-split, solid dock/store, landmark reachability, rounded coast pixels and ad-card markup; `christmas.mjs` updated; 11 suites total.
+
+---
+
 ## v0.12.1 — Pixel map, title & panel pass (2026-12-30)
 
 A completion pass for the visual overhaul. Gameplay, controls, waves, classes, timed ads and saves are unchanged; everything still ships in the single `index.html`.

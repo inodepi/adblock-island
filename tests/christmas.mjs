@@ -14,6 +14,26 @@ const dates = await p0.evaluate(() => ({
 }));
 if (!dates.dec1 || !dates.dec31 || !dates.jan6 || dates.jan7 || dates.nov30) throw new Error('date window wrong: ' + JSON.stringify(dates));
 await p0.close();
+// default is now OFF (no snow/lights/pill) and old saved "auto" migrates off
+const defCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const defPage = await defCtx.newPage();
+await defPage.goto(BASE + '/', { waitUntil: 'load' });
+await defPage.waitForTimeout(350);
+const defState = await defPage.evaluate(() => ({ mode: settings.christmas, on: christmasEventOn(), body: document.body.classList.contains('christmas'), pillHidden: document.getElementById('eventPill').hidden }));
+if (defState.mode !== 'off' || defState.on || defState.body || !defState.pillHidden) throw new Error('default winter event not off: ' + JSON.stringify(defState));
+await defCtx.close();
+const autoCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+await autoCtx.addInitScript(() => localStorage.setItem('adblock-island.settings.v0', JSON.stringify({ christmas: 'auto' })));
+const autoPage = await autoCtx.newPage();
+await autoPage.goto(BASE + '/', { waitUntil: 'load' });
+await autoPage.waitForTimeout(350);
+const migState = await autoPage.evaluate(() => ({ mode: settings.christmas, on: christmasEventOn(), fixed: settings.xmasDefaultFixed }));
+if (migState.mode !== 'off' || migState.on || migState.fixed !== 1) throw new Error('old auto did not migrate off: ' + JSON.stringify(migState));
+// explicit auto still works once migrated
+await autoPage.evaluate(() => { settings.christmas = 'auto'; saveSettings(); applyEventState(); });
+const autoOn = await autoPage.evaluate(() => ({ mode: settings.christmas, on: christmasEventOn() }));
+if (autoOn.mode !== 'auto') throw new Error('auto toggle stopped working: ' + JSON.stringify(autoOn));
+await autoCtx.close();
 // event off by setting: no event visuals, no event rewards
 const offCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 await offCtx.addInitScript(() => localStorage.setItem('adblock-island.settings.v0', JSON.stringify({ christmas: 'off' })));
