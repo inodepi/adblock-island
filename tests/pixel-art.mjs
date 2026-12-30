@@ -19,17 +19,17 @@ const title = await page.evaluate(() => {
     radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()
   };
 });
-if (title.ver !== '0.12.0') throw new Error('version not 0.12.0: ' + title.ver);
+if (title.ver !== '0.12.1') throw new Error('version not 0.12.1: ' + title.ver);
 if (title.backingW > Math.ceil(title.cssW / 2) + 1 || title.backingH > Math.ceil(title.cssH / 2) + 1) throw new Error('title canvas not pixelated: ' + JSON.stringify(title));
 if (title.img !== 'pixelated') throw new Error('title canvas image-rendering not pixelated: ' + title.img);
 await page.fill('#nameInput', 'PixelTest');
 await page.click('#startBtn');
 await page.waitForTimeout(1400);
 const info = await page.evaluate(() => {
-  const cls = ['blocker', 'checker', 'reader', 'engineer', 'medic', 'hacker', 'streamer', 'archivist', 'moderator'];
-  const heroes = cls.map((c) => { const s = pixelHeroSprite(c, 'none'); return [c, s.width, s.height]; });
-  const heroesWithCos = ['sunhat', 'leaf', 'cat', 'scarf', 'halo', 'antenna', 'crown', 'shell_necklace', 'flower_crown', 'tiny_kettle', 'santa_hat', 'reindeer_antlers']
-    .map((c) => { const s = pixelHeroSprite('blocker', c); return s.width > 0 && s.height > 0; });
+  const decorKinds = ['tree', 'palm', 'bush', 'rock', 'flower', 'tuft', 'shell', 'pebble', 'mushroom', 'umbrella', 'lighthouse', 'arcade', 'sign', 'lantern'];
+  const decor = decorKinds.map((k) => [k, pixelDecorSprite(k, 0, 0).width, pixelDecorSprite(k, 0, 0).height]);
+  const landmarks = ['wall', 'bench', 'dock', 'stall'].map((k) => [k, pixelLandmarkSprite(k).width, pixelLandmarkSprite(k).height]);
+  const xmas = [pixelXmasSprite('tree').width, pixelXmasSprite('gift').width];
   const mons = ['popimp', 'behemoth', 'mimic', 'banner', 'algorithm'].map((t) => [t, pixelMonsterSprite(t).width, pixelMonsterSprite(t).height]);
   const ads = [pixelAdSprite('sale').width, pixelAdSprite('billboard').width];
   const tiles = [
@@ -49,7 +49,7 @@ const info = await page.evaluate(() => {
   return {
     gameImg: getComputedStyle(document.querySelector('#game')).imageRendering,
     bufW: pb.canvas.width, bufH: pb.canvas.height, winW: innerWidth, winH: innerHeight,
-    heroes, heroesWithCos, mons, ads, tiles,
+    decor, landmarks, xmas, mons, ads, tiles, playerVector: drawPlayer.toString().includes('drawBlobBody'), avatarPixelatedVector: drawAvatarPortrait.toString().includes('drawAvatarPortraitVector'),
     playerTab: getComputedStyle(document.querySelector('.player-card'), '::before').content,
     waveTab: getComputedStyle(document.querySelector('.wave-card'), '::before').content,
     actionDisplay: style.display, actionCols: style.gridTemplateColumns.split(' ').length,
@@ -60,8 +60,11 @@ const info = await page.evaluate(() => {
 });
 if (info.gameImg !== 'pixelated') throw new Error('game canvas not pixelated');
 if (info.bufW > Math.ceil(info.winW / 2) + 1 || info.bufH > Math.ceil(info.winH / 2) + 1) throw new Error('world buffer not low-res: ' + JSON.stringify({w:info.bufW,h:info.bufH}));
-if (info.heroes.length !== 9 || info.heroes.some(([, w, h]) => w !== 24 || h !== 28)) throw new Error('hero sprites missing: ' + JSON.stringify(info.heroes));
-if (info.heroesWithCos.length !== 12 || info.heroesWithCos.some((v) => !v)) throw new Error('cosmetic sprites missing');
+if (info.decor.length !== 14 || info.decor.some(([, w, h]) => !(w > 0 && h > 0))) throw new Error('map decor sprites missing: ' + JSON.stringify(info.decor));
+if (info.landmarks.length !== 4 || info.landmarks.some(([, w, h]) => !(w > 0 && h > 0))) throw new Error('landmark sprites missing: ' + JSON.stringify(info.landmarks));
+if (info.xmas.some((w) => !(w > 0))) throw new Error('xmas sprites missing');
+if (!info.playerVector) throw new Error('player should use the original vector art pixelated');
+if (!info.avatarPixelatedVector) throw new Error('avatar should use the pixelated vector portrait wrapper');
 if (info.mons.some(([, w, h]) => !(w > 0 && h > 0)) || info.mons.length !== 5) throw new Error('monster sprites missing');
 if (info.ads.some((w) => !(w > 0))) throw new Error('timed ad sprites missing');
 if (info.tiles.some((w) => w !== 32)) throw new Error('tile sprites bad: ' + JSON.stringify(info.tiles));
@@ -70,5 +73,5 @@ if (info.actionDisplay !== 'grid' || info.names.length !== 4) throw new Error('b
 if (info.touchDisplay !== 'none') throw new Error('desktop move grid not hidden on touch: ' + info.touchDisplay);
 if (parseFloat(info.border) > 4) throw new Error('battle box radius too round: ' + info.border);
 if (errors.length) throw new Error('console errors: ' + errors.slice(0, 3).join(' | '));
-console.log('pixel-art ok', JSON.stringify({ ver: title.ver, heroes: info.heroes.length, monsters: info.mons.length, ads: info.ads.length, tiles: info.tiles.length, moves: info.names }));
+console.log('pixel-art ok', JSON.stringify({ ver: title.ver, decor: info.decor.length, landmarks: info.landmarks.length, monsters: info.mons.length, ads: info.ads.length, tiles: info.tiles.length, moves: info.names }));
 await browser.close();

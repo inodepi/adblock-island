@@ -41,6 +41,23 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.12.1 — Pixel map, title & panel pass (2026-12-30)
+
+A completion pass for the visual overhaul. Gameplay, controls, waves, classes, timed ads and saves are unchanged; everything still ships in the single `index.html`.
+
+### Map & title
+- **Pixel decor sprites:** replaced vector map decor with original pixel sprites — trees, palms, bushes, rocks, flowers, tufts, shells, pebbles, mushrooms, umbrellas, lighthouse, arcade cabinet, lanterns and the welcome sign (with pixel lettering).
+- **Pixel landmarks:** kindness wall with pixel notes and lights, bench, dock with posts/crates/sign/bobbing boat, and Mira's stall with striped awning, counter and jars.
+- **Pixel ground details:** plaza mosaic ring and compass star, checkered picnic blanket + basket, spawn marker, plus pixel Christmas trees, gifts and garland lights; animated arcade screen pixels.
+- **Dedicated title vista:** the welcome scene is redrawn as pixel art — banded sky and sea, pixel sun/clouds/island/palms/bench/streaming ad cards, with Christmas snow cap, tree and string lights when active.
+
+### Characters & remaining panels
+- **Original character art restored, pixelated:** players, companions, Mira and the carousel/avatar/finds portraits use the original detailed illustrations again. World rendering through the half-res pixel buffer and half-resolution nearest-neighbour portrait buffers keeps them crisp and pixelated.
+- **Panel pass:** pause/medals, finds cards, upgrades, help blocks, settings, kindness wall notes, Mira's counter, scoreboard rows, wave/victory stat cards, class feature panel, chat and toasts restyled with tabbed/square battle-box borders, hard shadows and pixel dashed states.
+- **Tests & docs:** `pixel-art.mjs` now verifies 14 map decor sprites, 4 landmark sprites, Christmas sprites and that players/avatars use the pixelated original art path; README and tests README updated; version bumped to v0.12.1.
+
+---
+
 ## v0.12.0 — Pixel-art visual overhaul (2026-12-30)
 
 A full visual pass. Gameplay, controls, waves, classes, timed ads, saves and the single-file build are unchanged; every visual is still original and bundled in `index.html`.

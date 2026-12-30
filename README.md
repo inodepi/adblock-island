@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.12.0 · Pixel-art visual overhaul** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
+**v0.12.1 · Pixel map, title & panel pass** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
 
 A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -12,13 +12,21 @@ index.html   ← the entire game (markup + CSS + renderer + audio + logic)
 
 ## Status: beta
 
-**v0.12.0 is a beta.** The island plays end to end in one HTML file with a full pixel-art look and battle-style HUD — nine redesigned classes, two companions, pixel welcome scene, synth audio, the wave victory fanfare, three timed ad events (Flash Sale crate, Autoplay Billboard, Cookie Consent bar), a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
+**v0.12.1 is a beta.** The island plays end to end in one HTML file with a full pixel-art look and battle-style HUD — nine redesigned classes, two companions, a pixel-art title vista, pixel map props/landmarks, pixelated original character art, synth audio, the wave victory fanfare, three timed ad events (Flash Sale crate, Autoplay Billboard, Cookie Consent bar), a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.12.0 — Pixel-art visual overhaul.** Rebuilds the game's look with original pixel-art sprites, a pixel tile world, a pixel title scene and a battle-style HUD with tabbed status boxes and a 2×2 move grid. Gameplay, controls and story are unchanged. See the [patch notes](CHANGELOG.md#v0120--pixel-art-visual-overhaul-2026-12-30).
+> **v0.12.1 — Pixel map, title & panel pass.** Completes the visual overhaul: pixel sprites for map decor and landmarks, a dedicated pixel-art title vista, and every remaining menu/dialogue panel restyled as battle boxes. Players, companions, Mira and portraits keep their original detailed art, pixelated through the low-res buffers. Gameplay is unchanged. See the [patch notes](CHANGELOG.md#v0121--pixel-map-title--panel-pass-2026-12-30).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.12.1 — Pixel map, title & panel pass
+
+- **Pixel map props & landmarks:** original sprites for trees, palms, bushes, rocks, flowers, tufts, shells, pebbles, mushrooms, umbrellas, lighthouse, arcade cabinet, lanterns and the welcome sign; pixel kindness wall, bench, dock with bobbing boat and Mira's stall; pixel plaza mosaic, picnic blanket and spawn marker; pixel Christmas trees, gifts and garlands.
+- **Pixel title vista:** the welcome scene is now a dedicated pixel-art scene (banded sky/sea, pixel sun/clouds/island/palms/bench/ads and snow/lights/tree in December).
+- **Panels & dialogue:** pause/medals, finds, upgrades, help, settings, kindness notes, Mira's dock/shop, scoreboard rows, wave/victory stats and class cards all use tabbed/square battle-box styling, pixel borders and hard shadows.
+- **Characters/avatars:** players, companions, Mira and all class/avatar/finds portraits are back to the original detailed illustrations, kept crisp and pixelated by the half-res world/portrait buffers.
+- **Tests:** `pixel-art.mjs` now checks 14 map decor sprites, 4 landmark sprites, Christmas sprites and the reverted pixelated character/portrait path; 10 suites total.
 
 ## What's new in v0.12.0 — Pixel-art visual overhaul
 
@@ -260,7 +268,7 @@ npx playwright install chromium
 bash run.sh
 ```
 
-Ten suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event), `ad-timers` (timed ad scheduler, Flash Sale crate, Cookie Consent bar, Autoplay Billboard Skip ring, rewards/timeouts/traps/cleanup), `pixel-art` (low-res render buffers, hero/cosmetic/monster/ad/tile sprites, battle tabs and move grid, touch layout) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
+Ten suites run against a local static server with no backend: `smoke` (boot, branding, carousel, solo start, zero boot requests), `waves` (waves 1–40 strictly monotonic, no tier code), `victory` (banner + fanfare cue + Continue + clear card + bestWave), `finds` (legacy save migration, collection/locked/equip, Mira’s counter, upgrade shop), `classes` (all 9 classes start & fire skills, Showrunner Hype, Glitch Gremlin Backdoor, Mira wandering/talk/prompt), `controller` (mocked gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, second pad P2, Continue), `christmas` (date boundaries, off/on toggle, visuals, Mira event looks, wave 3/10 rewards only during event), `ad-timers` (timed ad scheduler, Flash Sale crate, Cookie Consent bar, Autoplay Billboard Skip ring, rewards/timeouts/traps/cleanup), `pixel-art` (low-res render buffers, map decor/landmark/xmas, monster/ad/tile sprites, pixelated original player/avatar path, battle tabs and move grid, touch layout) and `scoreboard` (mocked Supabase RPCs: off by default, no boot requests, rows/highlight, enable submits best, later best auto-submits). See [tests/README.md](tests/README.md).
 
 ## Performance notes
 
