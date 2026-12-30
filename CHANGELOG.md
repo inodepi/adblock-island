@@ -41,6 +41,27 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.12.0 — Pixel-art visual overhaul (2026-12-30)
+
+A full visual pass. Gameplay, controls, waves, classes, timed ads, saves and the single-file build are unchanged; every visual is still original and bundled in `index.html`.
+
+### Pixel-art world
+- **Pixel render buffer:** the world now renders into a half-resolution pixel canvas and upscales with nearest-neighbour, giving every tile, prop, effect and sprite a consistent pixel grid. Screen-space text and overlays stay crisp and readable.
+- **Character sprites:** original 24×28 pixel sprites for all 9 classes (with class gear), 12 cosmetic overlays, companions and Mira, plus pixel portrait cards for the title carousel, HUD avatar and wardrobe.
+- **Monster & ad sprites:** pixel sprites for Pop-Up Imps, Unskippable Behemoths, Clickbait Mimics, Banner Bats, The Algorithm boss and its orbiting cards; Flash Sale crate and Autoplay Billboard now use pixel sprites with screen-space timer tags and pixel progress bars.
+- **Map & title:** 32px procedural pixel tile atlas for grass/meadow, sand, path and plaza; animated pixel ocean waves, shore foam, pixel static/corruption overlays and banner ads; the welcome scene now renders in the same pixel grid.
+
+### Battle-style HUD
+- **Battle boxes:** tabbed PLAYER and ENCOUNTER cards, segmented HP/EXP bars, squared clarity/quest/minimap windows, square tool buttons and pixel status chips.
+- **Move menu:** desktop action bar is now a 2×2 MOVES grid showing each class skill name, icon and key; touch controls use chunky square thumb buttons and hide the desktop grid. Hint/interact prompts are pixel dialogue plates.
+- **Menus & feedback:** pop-up ads, Cookie Consent bar, wave banners, toasts, chat, pause/victory/upgrade/dock/finds panels, title cards, inputs and buttons all restyled with square pixel borders, hard shadows and the high-contrast palette. Layouts, IDs, controls and mechanics are unchanged.
+
+### Tests & docs
+- New `tests/pixel-art.mjs` verifies version v0.12.0, low-res world/title buffers, pixel rendering, 9 hero sprites + 12 cosmetics, 5 monster sprites, ad sprites, 32px tile atlas, battle tabs, 2×2 move grid and touch hiding; 10 suites total.
+- README, tests README and Help copy updated for the new look.
+
+---
+
 ## v0.11.6 — Timed ads (2026-12-29)
 
 Three new timed ad events join the Pop-Up Imp. A shared scheduler keeps them readable: one event at a time, about 15–21 seconds apart during wave fights, with wave 1 left calm. Flash Sale unlocks in wave 2, Cookie Consent in wave 3 and Autoplay Billboard in wave 4. Timers pause in menus and clear when a wave ends or you are knocked out.
