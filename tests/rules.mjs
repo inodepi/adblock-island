@@ -9,7 +9,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 await page.goto(BASE + '/', { waitUntil: 'load' });
 await page.waitForTimeout(500);
 const winter = await page.evaluate(() => ({ ver: VERSION, mode: settings.christmas, on: christmasEventOn(), pillHidden: document.getElementById('eventPill').hidden, toggleCount: document.querySelectorAll('h1.logo').length }));
-if (winter.ver !== '0.12.2') throw new Error('version not 0.12.2: ' + winter.ver);
+if (winter.ver !== '0.12.3') throw new Error('version not 0.12.3: ' + winter.ver);
 if (winter.mode !== 'off' || winter.on || !winter.pillHidden) throw new Error('winter event not off by default: ' + JSON.stringify(winter));
 // UI reference sample checks: rounded card + ad icon markup after popup
 const ui = await page.evaluate(() => {

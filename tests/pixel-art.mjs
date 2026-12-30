@@ -19,7 +19,7 @@ const title = await page.evaluate(() => {
     radius: getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()
   };
 });
-if (title.ver !== '0.12.2') throw new Error('version not 0.12.2: ' + title.ver);
+if (title.ver !== '0.12.3') throw new Error('version not 0.12.3: ' + title.ver);
 if (title.backingW > Math.ceil(title.cssW / 2) + 1 || title.backingH > Math.ceil(title.cssH / 2) + 1) throw new Error('title canvas not pixelated: ' + JSON.stringify(title));
 if (title.img !== 'pixelated') throw new Error('title canvas image-rendering not pixelated: ' + title.img);
 await page.fill('#nameInput', 'PixelTest');
@@ -49,7 +49,7 @@ const info = await page.evaluate(() => {
   return {
     gameImg: getComputedStyle(document.querySelector('#game')).imageRendering,
     bufW: pb.canvas.width, bufH: pb.canvas.height, winW: innerWidth, winH: innerHeight,
-    decor, landmarks, xmas, mons, ads, tiles, playerVector: drawPlayer.toString().includes('drawBlobBody'), avatarPixelatedVector: drawAvatarPortrait.toString().includes('drawAvatarPortraitVector'),
+    decor, landmarks, xmas, mons, ads, tiles, playerVector: drawPlayer.toString().includes('drawVectorHeroPixelated'), heroResample: drawVectorHeroPixelated.toString().includes('drawHeroBody'), avatarPixelatedVector: drawAvatarPortrait.toString().includes('drawAvatarPortraitVector'),
     playerTab: getComputedStyle(document.querySelector('.player-card'), '::before').content,
     waveTab: getComputedStyle(document.querySelector('.wave-card'), '::before').content,
     actionDisplay: style.display, actionCols: style.gridTemplateColumns.split(' ').length,
@@ -63,7 +63,7 @@ if (info.bufW > Math.ceil(info.winW / 2) + 1 || info.bufH > Math.ceil(info.winH 
 if (info.decor.length !== 14 || info.decor.some(([, w, h]) => !(w > 0 && h > 0))) throw new Error('map decor sprites missing: ' + JSON.stringify(info.decor));
 if (info.landmarks.length !== 4 || info.landmarks.some(([, w, h]) => !(w > 0 && h > 0))) throw new Error('landmark sprites missing: ' + JSON.stringify(info.landmarks));
 if (info.xmas.some((w) => !(w > 0))) throw new Error('xmas sprites missing');
-if (!info.playerVector) throw new Error('player should use the original vector art pixelated');
+if (!info.playerVector || !info.heroResample) throw new Error('player should use the original vector art nearest-pixelated');
 if (!info.avatarPixelatedVector) throw new Error('avatar should use the pixelated vector portrait wrapper');
 if (info.mons.some(([, w, h]) => !(w > 0 && h > 0)) || info.mons.length !== 5) throw new Error('monster sprites missing');
 if (info.ads.some((w) => !(w > 0))) throw new Error('timed ad sprites missing');

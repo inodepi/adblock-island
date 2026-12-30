@@ -1,6 +1,6 @@
 # AdBlock Island
 
-**v0.12.2 · Rounder island, warm UI & boss rules** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
+**v0.12.3 · Rounder shore & crisp character pixelation** · [Play on GitHub Pages](https://inodepi.github.io/adblock-island/) · [Patch notes](https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md)
 
 A cozy wave RPG in a single HTML file, currently in **beta**. The ads took the beach, the locals kept the kettle on. Pick a class, sweep the static, bonk the ad-monsters wave after wave, browse island finds, say hi to Mira, and leave a kind note for whoever washes ashore next.
 
@@ -14,11 +14,17 @@ index.html   ← the entire game (markup + CSS + renderer + audio + logic)
 
 **v0.12.2 is a beta.** The island plays end to end in one HTML file with a rounded pixel-art look and battle-style HUD — nine redesigned classes, two companions, a pixel-art title vista, pixel map props/landmarks, pixelated original character art, warm rounded cards/ad cards, synth audio, the wave victory fanfare, three timed ad events (Flash Sale crate, Autoplay Billboard, Cookie Consent bar), a pure **Wave 1, 2, 3…** ladder with no difficulty tiers or modes, a full-screen victory banner after every wave, the island Finds collection, Mira’s wandering NPC shop on the south-shore dock, kindness notes, local same-keyboard co-op, optional controller support, an optional global scoreboard and a cozy **Christmas event** from Dec 1 – Jan 6.
 
-> **v0.12.2 — Rounder island, warm UI & boss rules.** Rounds terrain/coast corners, removes grid-like path/plaza seams, warms the palette and cards to a beach-reference look, adds colored ad-card popups/cookie icon and a closer title composition. Christmas now defaults off (toggle stays), the boss wakes at 33% clarity and never splits at 75% HP, and the dock/store are solid. See the [patch notes](CHANGELOG.md#v0122--rounder-island-warm-ui--boss-rules-2026-12-30).
+> **v0.12.3 — Rounder shore & crisp character pixelation.** Smooths coast corners with bigger rounded cuts, concave inlets and curved foam; removes square water-cell shore fills; keeps player/companion/Mira and portrait art at full vector detail then nearest-resamples it to crisp colorful pixels instead of muddy silhouettes. See the [patch notes](CHANGELOG.md#v0123--rounder-shore--crisp-character-pixelation-2026-12-30).
 
 Online room-code co-op and the old Vercel/Redis room service were removed in v0.11.0 and parked for now. Old versions and their notes stay in git history and [CHANGELOG.md](CHANGELOG.md).
 
 Storage keys: `adblock-island.save.v0`, `adblock-island.notes.v0`, `adblock-island.settings.v0` and `adblock-island.board.v0` (anonymous scoreboard browser id). They live in `localStorage` only.
+
+## What's new in v0.12.3 — Rounder shore & crisp character pixelation
+
+- **Rounder shore:** larger rounded coast corners, concave diagonal-water inlets, foam pixels following curve edges and no square shallow-water cell fills — the coastline reads curved instead of tiled.
+- **Players/avatars no longer ghostly:** detailed vector hero/companion/Mira and portrait art is rendered at full resolution and nearest-neighbour resampled onto the pixel grid, keeping bright colors and details readable.
+- **Static polish:** lighter dithered corruption overlay that respects rounded coast corners.
 
 ## What's new in v0.12.2 — Rounder island, warm UI & boss rules
 

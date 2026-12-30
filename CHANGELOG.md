@@ -41,6 +41,21 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.12.3 — Rounder shore & crisp character pixelation (2026-12-30)
+
+A quick follow-up on the two visual rough edges from v0.12.2; gameplay/rules are unchanged.
+
+### Shore & terrain
+- **Rounder coast:** corner radius increased, convex corners cut deeper, and concave diagonal-water corners carved as small rounded inlets; foam pixels follow the curved shoreline edge.
+- **No square shore fill:** removed full-cell shallow-water squares and blocky sand-edge foam strips that were making the coastline read as a tile grid.
+- **Static:** lighter dithered corruption overlay with rounded coast cut-outs.
+
+### Characters & portraits
+- **No more ghost/silhouette look:** player, companion and Mira art is rendered from the original detailed vector drawing at full resolution, then nearest-neighbour resampled onto the pixel grid — colors and details stay bright and readable while remaining pixelated. Carousel/avatar/finds portraits use the same full-resolution-to-pixel-grid path.
+- **Tests:** pixel-art test updated for the vector-resample hero path; 11 suites pass.
+
+---
+
 ## v0.12.2 — Rounder island, warm UI & boss rules (2026-12-30)
 
 A visual/rules pass shaped by the beach reference: rounder island corners, warmer rounded UI cards, ad-card popups, winter-off default, a single 33% boss and solid dock/store.
